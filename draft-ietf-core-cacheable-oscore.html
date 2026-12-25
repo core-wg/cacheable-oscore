@@ -4,29 +4,29 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>End-to-End Protected and Cacheable CoAP Responses using Group Object Security for Constrained RESTful Environments (Group OSCORE)</title>
+<title>End-to-End Protected and Cacheable CoAP Responses Using Group Object Security for Constrained RESTful Environments (Group OSCORE)</title>
 <meta content="Christian Amsüss" name="author">
 <meta content="Marco Tiloca" name="author">
 <meta content="
        When using the Constrained Application Protocol (CoAP), exchanged messages can be protected end-to-end also across untrusted intermediary proxies. This can be achieved with Object Security for Constrained RESTful Environments (OSCORE) or, in the case of group communication, with Group Object Security for Constrained RESTful Environments (Group OSCORE). However, this sidesteps the proxies' abilities to cache responses from the origin server(s). This document restores cacheability of end-to-end protected responses at proxies, by using Group OSCORE and introducing consensus requests, which any client in an OSCORE group can send to one server or multiple servers in the same group. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="CoAP, OSCORE, multicast, caching, proxy" name="keyword">
 <meta content="draft-ietf-core-cacheable-oscore-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-core-cacheable-oscore.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1047,11 +1047,11 @@ svg :is([fill="white"], [fill^="#fff"]) {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Group OSCORE Cacheable CoAP Responses</td>
-<td class="right">June 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Amsüss &amp; Tiloca</td>
-<td class="center">Expires 31 December 2026</td>
+<td class="center">Expires 28 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1064,12 @@ svg :is([fill="white"], [fill^="#fff"]) {
 <dd class="internet-draft">draft-ietf-core-cacheable-oscore-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-29" class="published">29 June 2026</time>
+<time datetime="2026-12-25" class="published">25 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-31">31 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-28">28 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1082,7 +1082,7 @@ svg :is([fill="white"], [fill^="#fff"]) {
 </dd>
 </dl>
 </div>
-<h1 id="title">End-to-End Protected and Cacheable CoAP Responses using Group Object Security for Constrained RESTful Environments (Group OSCORE)</h1>
+<h1 id="title">End-to-End Protected and Cacheable CoAP Responses Using Group Object Security for Constrained RESTful Environments (Group OSCORE)</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">When using the Constrained Application Protocol (CoAP), exchanged messages can be protected end-to-end also across untrusted intermediary proxies. This can be achieved with Object Security for Constrained RESTful Environments (OSCORE) or, in the case of group communication, with Group Object Security for Constrained RESTful Environments (Group OSCORE). However, this sidesteps the proxies' abilities to cache responses from the origin server(s). This document restores cacheability of end-to-end protected responses at proxies, by using Group OSCORE and introducing consensus requests, which any client in an OSCORE group can send to one server or multiple servers in the same group.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
@@ -1117,7 +1117,7 @@ svg :is([fill="white"], [fill^="#fff"]) {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 31 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 28 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1274,10 +1274,13 @@ svg :is([fill="white"], [fill^="#fff"]) {
             <p id="section-toc.1-1.15.1"><a href="#appendix-G" class="auto internal xref">Appendix G</a>.  <a href="#name-document-updates" class="internal xref">Document Updates</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
-                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-G.1" class="auto internal xref">G.1</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-G.1" class="auto internal xref">G.1</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
-                <p id="section-toc.1-1.15.2.2.1"><a href="#appendix-G.2" class="auto internal xref">G.2</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
+                <p id="section-toc.1-1.15.2.2.1"><a href="#appendix-G.2" class="auto internal xref">G.2</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.3">
+                <p id="section-toc.1-1.15.2.3.1"><a href="#appendix-G.3" class="auto internal xref">G.3</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
 </li>
             </ul>
 </li>
@@ -1298,7 +1301,7 @@ svg :is([fill="white"], [fill^="#fff"]) {
       </h2>
 <p id="section-1-1">The Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> supports intermediary proxies that perform requests on behalf of clients and relay back responses. A core functionality of intermediary proxies is the caching of responses.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Even in the presence of such intermediaries, exchanged CoAP messages can be protected end-to-end by using Object Security for Constrained RESTful Environments (OSCORE) <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">In a group communication environment <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>, CoAP exchanged messages can be protected end-to-end by using Group Object Security for Constrained RESTful Environments (Group OSCORE) <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. When protected with the group mode of Group OSCORE (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>), requests and responses exchanged in the OSCORE group can be decrypted by any member of the group, i.e., not only by the intended recipient(s), thus achieving group-level data confidentiality.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-3">In a group communication environment <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>, exchanged CoAP messages can be protected end-to-end by using Group Object Security for Constrained RESTful Environments (Group OSCORE) <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. When protected with the group mode of Group OSCORE (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7" class="relref">Section 7</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>), requests and responses exchanged in the OSCORE group can be decrypted by any member of the group, i.e., not only by the intended recipient(s), thus achieving group-level data confidentiality.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">With any security mechanism for CoAP, the caching of responses at intermediaries presents operators with a trade-off between required trust and provided performance:<a href="#section-1-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1-5.1">
@@ -1309,8 +1312,8 @@ svg :is([fill="white"], [fill^="#fff"]) {
 </li>
       </ul>
 <p id="section-1-6">By using Group OSCORE, this document provides a way out of the trade-off situation.<a href="#section-1-6" class="pilcrow">¶</a></p>
-<p id="section-1-7">In particular, this document enables effective cacheability of protected responses for proxies that are not members of the OSCORE group and that are unaware of OSCORE and Group OSCORE in general. To this end, it builds on the concept of "consensus request" initially considered in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span>, and it defines "Deterministic Request" as a convenient incarnation of such concept.<a href="#section-1-7" class="pilcrow">¶</a></p>
-<p id="section-1-8">All clients wishing to send a particular request with the GET method or FETCH method <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span> are able to deterministically compute the same protected request, using a variation of the pairwise mode of Group OSCORE (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>). It follows that cache hits become possible at the proxy, which can thus serve clients in the group from its cache. Like in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span>, this requires that clients and servers are already members of a suitable OSCORE group.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<p id="section-1-7">In particular, this document enables effective cacheability of protected responses for proxies that are not members of the OSCORE group and that are unaware of OSCORE and Group OSCORE in general. To this end, it builds on the concept of "consensus request" initially considered in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span> and defines "Deterministic Request" as a convenient incarnation of that concept.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">All clients wishing to send a particular request with the GET method or the FETCH method <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span> are able to deterministically compute the same protected request, using a variation of the pairwise mode of Group OSCORE (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8" class="relref">Section 8</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>). It follows that cache hits become possible at the proxy, which can thus serve clients in the group from its cache. Like in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span>, this requires that clients and servers are already members of a suitable OSCORE group.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">Cacheability of protected responses is useful also in applications where several clients wish to retrieve the same object from a single server.
 Some security properties of Group OSCORE are dispensed with, in order to gain other desirable properties.<a href="#section-1-9" class="pilcrow">¶</a></p>
 <p id="section-1-10">In order to clearly handle the protocol's security properties
@@ -1347,14 +1350,14 @@ and cacheable OSCORE provides a compatible security mechanism <span>[<a href="#I
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
-<p id="section-1.2-2">Readers are expected to be familiar with terms and concepts of CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> and its method FETCH <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span>, group communication for CoAP <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>, Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>, OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">Readers are expected to be familiar with terms and concepts of CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> and its request method FETCH <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span>, group communication for CoAP <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>, Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>, OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 <p id="section-1.2-3">This document also introduces the following new terms.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.2-4.1">
             <p id="section-1.2-4.1.1">Consensus Request: a CoAP request that multiple clients use to repeatedly access a particular resource.
 In this document, it exclusively refers to requests protected with Group OSCORE that target a resource hosted at one or more servers in an OSCORE group.<a href="#section-1.2-4.1.1" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.1.2">
-A Consensus Request has all the properties relevant to caching, but its transport dependent properties (e.g., Token or Message ID) are not defined. Thus, different requests on the wire can be said to "be the same Consensus Request" even if they have different Tokens or source addresses.<a href="#section-1.2-4.1.2" class="pilcrow">¶</a></p>
+A Consensus Request has all the properties relevant to caching, but its transport-dependent properties (e.g., Token or Message ID) are not defined. Thus, different requests on the wire can be said to "be the same Consensus Request" even if they have different Tokens or source addresses.<a href="#section-1.2-4.1.2" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.1.3">
 The Consensus Request is the reference for request-response binding.
  In general, a client processing a response to a Consensus Request did not generate (and thus sign) the Consensus Request.
@@ -1364,7 +1367,7 @@ The Consensus Request is the reference for request-response binding.
           <li class="normal" id="section-1.2-4.2">
             <p id="section-1.2-4.2.1">Deterministic Client: a fictitious member of an OSCORE group, having no Sender Sequence Number, no asymmetric key pair, and no Recipient Context.<a href="#section-1.2-4.2.1" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.2.2">
-The Group Manager responsible for the OSCORE group (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-12" class="relref">Section 12</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>) sets up the Deterministic Client and assigns it a unique Sender ID like for other group members. Furthermore, the Deterministic Client has only the minimum common set of privileges shared by all group members.<a href="#section-1.2-4.2.2" class="pilcrow">¶</a></p>
+The Group Manager responsible for the OSCORE group (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-12" class="relref">Section 12</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>) sets up the Deterministic Client and assigns it a unique Sender ID like for other group members. Furthermore, the Deterministic Client has only the minimum common set of privileges shared by all group members.<a href="#section-1.2-4.2.2" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.2-4.3">
             <p id="section-1.2-4.3.1">Deterministic Request: a Consensus Request generated by the Deterministic Client. The use of Deterministic Requests is defined in <a href="#sec-deterministic-requests" class="auto internal xref">Section 3</a>.<a href="#section-1.2-4.3.1" class="pilcrow">¶</a></p>
@@ -1372,11 +1375,10 @@ The Group Manager responsible for the OSCORE group (see <span><a href="https://d
           <li class="normal" id="section-1.2-4.4">
             <p id="section-1.2-4.4.1">Ticket Request: a Consensus Request generated by the server itself.<a href="#section-1.2-4.4.1" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.4.2">
-This term is not used in the remaining of the main document body, but it is useful in comparison with other applications of Consensus Requests
-that are generated in a different way than as Deterministic Requests.
-The prototypical Ticket Request is the Phantom Request defined in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span>.<a href="#section-1.2-4.4.2" class="pilcrow">¶</a></p>
+This term is not used in the remainder of the main document body, but it is useful in comparison with other applications of Consensus Requests
+where those are generated in a different way than that used to generate Deterministic Requests.<a href="#section-1.2-4.4.2" class="pilcrow">¶</a></p>
 <p id="section-1.2-4.4.3">
-In <a href="#sec-ticket-requests" class="auto internal xref">Appendix B</a>, this term is used to bridge the gap with that document.<a href="#section-1.2-4.4.3" class="pilcrow">¶</a></p>
+The prototypical Ticket Request is the Phantom Request defined in <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span>. In <a href="#sec-ticket-requests" class="auto internal xref">Appendix B</a>, this term is used to bridge the gap with that document.<a href="#section-1.2-4.4.3" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1392,8 +1394,7 @@ In <a href="#sec-ticket-requests" class="auto internal xref">Appendix B</a>, thi
 "request_kid" and "request_piv".
 Building on the same construct, Group OSCORE adds "request_kid_context" to that list.
 Hereafter, those items are referred to as "request_details".<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">The security of such binding depends on the server obtaining source authentication for the request,
-and on that source matching the request_details.
+<p id="section-2-2">The security of such binding depends on the server verifying source authentication for the request and on that source matching the request_details.
 If this precondition is not fulfilled, a malicious group member could alter a request to the server (without altering the request_details above),
 and the client would still accept the response as if it were a response to its request.<a href="#section-2-2" class="pilcrow">¶</a></p>
 <p id="section-2-3">Source authentication of requests is thus a precondition for the secure use of OSCORE and Group OSCORE.
@@ -1413,7 +1414,7 @@ but it offers suggestions:<a href="#section-2-5" class="pilcrow">¶</a></p>
           <p id="section-2-6.1.1">The response can contain the full request. An option that allows doing that is presented in <span>[<a href="#I-D.ietf-core-responses" class="cite xref">I-D.ietf-core-responses</a>]</span>.<a href="#section-2-6.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-6.2">
-          <p id="section-2-6.2.1">The response can contain a cryptographic hash of the full request. This is used by the method specified in this document, as defined in <a href="#ssec-request-hash-option" class="auto internal xref">Section 3.3</a>.<a href="#section-2-6.2.1" class="pilcrow">¶</a></p>
+          <p id="section-2-6.2.1">The response can contain a cryptographic hash of the full request. This approach is used by the method specified in this document, as defined in <a href="#ssec-request-hash-option" class="auto internal xref">Section 3.3</a>.<a href="#section-2-6.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-2-6.3">
           <p id="section-2-6.3.1">The agreed-on request data can be placed in a different position in the AAD,
@@ -1426,7 +1427,7 @@ as that would lead to reuse of the Authenticated Encryption with Associated Data
 <p id="section-2-8">Requests without source authentication have to be processed assuming only the minimal possible privilege of the requester, e.g., consistent with the privileges of the Deterministic Client considered in this document (see <a href="#terminology" class="auto internal xref">Section 1.2</a>).
 If a response to such a request is originated and it contains data more sensitive than that
 (which might be justified, if the response is protected for an authorized group member using the pairwise mode of Group OSCORE),
-special consideration for any side channels like response size or timing is required.<a href="#section-2-8" class="pilcrow">¶</a></p>
+special considerations are required for potential side channels such as response size or timing.<a href="#section-2-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-deterministic-requests">
@@ -1434,7 +1435,7 @@ special consideration for any side channels like response size or timing is requ
       <h2 id="name-deterministic-requests">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-deterministic-requests" class="section-name selfRef">Deterministic Requests</a>
       </h2>
-<p id="section-3-1">This section defines a method for clients starting from a same intended CoAP request to independently compose the same, corresponding Deterministic Request protected with Group OSCORE.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">This section defines a method for clients starting from the same intended CoAP request to independently compose the same corresponding Deterministic Request protected with Group OSCORE.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="sec-deterministic-requests-unprotected">
 <section id="section-3.1">
         <h3 id="name-deterministic-unprotected-r">
@@ -1443,13 +1444,13 @@ special consideration for any side channels like response size or timing is requ
 <p id="section-3.1-1">When clients compose their unprotected request,
 they can already minimize variability
 and thus maximize reproducibility.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">This document does not set out full guidelines for minimizing the variation,
-but considered starting points are:<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">This document does not set out full guidelines for minimizing variability,
+but considered starting points are listed below:<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.1-3.1">
-            <p id="section-3.1-3.1.1">Set the Inner CoAP Observe Option to 0 (register) <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>, even if no observation is intended (and hence no Outer Observe Option is set). Thus, both Observe and non-Observe requests can be aggregated into a single request, which is upstreamed as an observation at the latest when any Observe request reaches a caching proxy.<a href="#section-3.1-3.1.1" class="pilcrow">¶</a></p>
+            <p id="section-3.1-3.1.1">Set the Inner CoAP Observe Option to 0 (register) <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>, even if no observation is intended (and hence no Outer Observe Option is set). Thus, both observation and non-observation requests can be aggregated into a single request, which is upstreamed as pertaining to an observation at the latest when any observation request reaches a caching proxy.<a href="#section-3.1-3.1.1" class="pilcrow">¶</a></p>
 <p id="section-3.1-3.1.2">
-In this case, following a Deterministic Request that includes only an Inner Observe Option, servers include an Inner Observe Option (but no Outer Observe Option) in a successful response sent as reply. Also, when receiving a response to such a Deterministic Request previously sent, clients silently ignore the Inner Observe Option in that response.<a href="#section-3.1-3.1.2" class="pilcrow">¶</a></p>
+In this case, following a Deterministic Request that includes only an Inner Observe Option, servers include an Inner Observe Option (but no Outer Observe Option) in a successful response sent in reply. Also, when receiving a response to such a Deterministic Request previously sent, clients silently ignore the Inner Observe Option in that response.<a href="#section-3.1-3.1.2" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.1-3.2">
             <p id="section-3.1-3.2.1">Avoid setting the CoAP ETag Option in requests on a whim.
@@ -1473,11 +1474,10 @@ In that case, the server picks a consistent block size for all clients anyway.<a
 In particular, all Deterministic Requests of the same class (ideally, all requests to a particular server) can be padded to reach the same total length, which would need to be agreed on among all users of the same Group OSCORE Security Context.<a href="#section-3.1-3.4.2" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.1-3.5">
-            <p id="section-3.1-3.5.1">Clients should not send a protected (inner) CoAP Echo Option <span>[<a href="#RFC9175" class="cite xref">RFC9175</a>]</span> in Deterministic Requests.<a href="#section-3.1-3.5.1" class="pilcrow">¶</a></p>
+            <p id="section-3.1-3.5.1">Clients should not send a protected (Inner) CoAP Echo Option <span>[<a href="#RFC9175" class="cite xref">RFC9175</a>]</span> in Deterministic Requests.<a href="#section-3.1-3.5.1" class="pilcrow">¶</a></p>
 <p id="section-3.1-3.5.2">
-In combination with Deterministic Requests, this limits the use of the Echo Option to its inclusion as an unprotected (outer) Echo Option,
-and thus to testing the reachability of the client.
-However, this is not practically limiting, since the use as an Inner option would be to prove freshness,
+In combination with Deterministic Requests, this limits the use of the Echo Option to its inclusion as an unprotected (Outer) Echo Option and thus to testing the reachability of the client.
+However, this is not practically limiting, since the use as an Inner option would be motivated by the wish of the server to verify request freshness,
 which is something that Deterministic Requests simply cannot provide anyway.<a href="#section-3.1-3.5.2" class="pilcrow">¶</a></p>
 </li>
         </ul>
@@ -1492,8 +1492,8 @@ which is something that Deterministic Requests simply cannot provide anyway.<a h
 <p id="section-3.2-1">The hard part is determining a consensus pair (key, nonce) to be used with the AEAD cipher for encrypting the plain CoAP request and obtaining the Deterministic Request as a result, while also avoiding the reuse of the same (key, nonce) pair across different requests.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2-2">Diversity can conceptually be enforced by applying a cryptographic hash function to the complete input of the encryption operation over the plain CoAP request (i.e., the AAD and the plaintext of the COSE object), and then using the result as source of uniqueness.
 Any non-malleable cryptographically secure hash of sufficient length to make collisions sufficiently unlikely is suitable for this purpose.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
-<p id="section-3.2-3">A tempting possibility is to use a fixed (group) key, and use the hash as a deterministic AEAD nonce for each Deterministic Request through the Partial IV component (see <span><a href="https://rfc-editor.org/rfc/rfc8613#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>). However, the 40 bits available for the Partial IV are by far insufficient to ensure that the deterministic nonce is not reused across different Deterministic Requests. Even if the full deterministic AEAD nonce could be set, the sizes used by common algorithms would still be too small.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.2-4">Consequently, the method defined in this document takes the opposite approach, by considering a fixed deterministic AEAD nonce, while deriving a different deterministic encryption key for each Deterministic Request. That is, the hash computed over the plain CoAP request is taken as input to the key derivation. As an advantage, this approach does not require to transport the computed hash in the CoAP OSCORE Option.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-3">A tempting possibility is to use a fixed (group) key, together with the hash as a deterministic AEAD nonce for each Deterministic Request through the Partial IV component (see <span><a href="https://rfc-editor.org/rfc/rfc8613#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>). However, the 40 bits available for the Partial IV are by far insufficient to ensure that the deterministic nonce is not reused across different Deterministic Requests. Even if the full deterministic AEAD nonce could be set, the sizes used by common algorithms would still be too small.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">Consequently, the method defined in this document takes the opposite approach, by considering a fixed deterministic AEAD nonce and deriving a different deterministic encryption key for each Deterministic Request. That is, the hash computed over the plain CoAP request is taken as input to the key derivation. As an advantage, this approach does not require to transport the computed hash in the CoAP OSCORE Option.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ssec-request-hash-option">
@@ -1572,7 +1572,7 @@ this can save it some memory.<a href="#section-3.3-5.4.1" class="pilcrow">¶</a>
 When replying to a request that includes a Request-Hash Option, the proxy <span class="bcp14">MAY</span> add a Request-Hash Option to the response if the option is not already present in the response, or remove the Request-Hash Option from the response if the option is already present in the response. In either case, the Request-Hash Option in the response <span class="bcp14">MUST</span> have the same value that the Request-Hash Option has in the corresponding request.<a href="#section-3.3-5.4.2" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.3-5.5">
-            <p id="section-3.3-5.5.1">When used with a Deterministic Request, the Request-Hash Option is created at message protection time by the sender endpoint, and it is used before message decryption and verification by the recipient endpoint. Therefore, in this use case, this option is treated as Class U for OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> in requests. In the same application, for responses, this option is treated as Class I and is often elided from sending, in which case it is reconstructed at the recipient endpoint. Other uses of the Request-Hash Option can treat it according to different classes for the OSCORE processing.<a href="#section-3.3-5.5.1" class="pilcrow">¶</a></p>
+            <p id="section-3.3-5.5.1">When used with a Deterministic Request, the Request-Hash Option is created at message protection time by the sender endpoint, and it is used before message decryption and verification by the recipient endpoint. Therefore, in this use case, this option is treated as a Class U option for OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> when included in a request. In the same application, this option is treated as a Class I option for OSCORE when included in a response and is often elided when sending the response, in which case the option is reconstructed at the recipient endpoint. Other uses of the Request-Hash Option can treat it according to different classes for the OSCORE processing.<a href="#section-3.3-5.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-3.3-6">The Request-Hash Option achieves the request-response binding described in <a href="#oscore-nosourceauth" class="auto internal xref">Section 2</a>.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
@@ -1594,7 +1594,7 @@ When replying to a request that includes a Request-Hash Option, the proxy <span 
 <li class="normal" id="section-3.4.1-2.1">
               <p id="section-3.4.1-2.1.1">The Sender ID of the Deterministic Client, to be used as 'kid' parameter for the Deterministic Requests. This allows all group members to compute the Sender Key of the Deterministic Client.<a href="#section-3.4.1-2.1.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.1-2.1.2">
-The Sender ID of the Deterministic Client is immutable throughout the lifetime of the OSCORE group. That is, it is not relinquished and it does not change upon changes of the group keying material following a group rekeying performed by the Group Manager (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-12.2" class="relref">Section 12.2</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>).<a href="#section-3.4.1-2.1.2" class="pilcrow">¶</a></p>
+The Sender ID of the Deterministic Client is immutable throughout the lifetime of the OSCORE group. That is, it is not relinquished and it does not change upon changes of the group keying material following a group rekeying performed by the Group Manager (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>).<a href="#section-3.4.1-2.1.2" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.4.1-2.2">
               <p id="section-3.4.1-2.2.1">The hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request.<a href="#section-3.4.1-2.2.1" class="pilcrow">¶</a></p>
@@ -1610,7 +1610,7 @@ With reference to the same realization of Group Manager, no such extension is ne
           <h4 id="name-client-composition-of-deter">
 <a href="#section-3.4.2" class="section-number selfRef">3.4.2. </a><a href="#name-client-composition-of-deter" class="section-name selfRef">Client Composition of Deterministic Requests</a>
           </h4>
-<p id="section-3.4.2-1">In order to compose a Deterministic Request, the client protects the plain CoAP request using the pairwise mode of Group OSCORE (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>), with the following alterations.<a href="#section-3.4.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.2-1">In order to compose a Deterministic Request, the client protects the plain CoAP request using the pairwise mode of Group OSCORE (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8" class="relref">Section 8</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>), with the following alterations.<a href="#section-3.4.2-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.4.2-2">
 <li id="section-3.4.2-2.1">
               <p id="section-3.4.2-2.1.1">When preparing the OSCORE Option, the external_aad, and the AEAD nonce:<a href="#section-3.4.2-2.1.1" class="pilcrow">¶</a></p>
@@ -1632,7 +1632,7 @@ With reference to the same realization of Group Manager, no such extension is ne
 Note that the payload of the plain CoAP request (if any) is not self-delimiting, and thus hash functions are limited to non-malleable ones.<a href="#section-3.4.2-2.2.2" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.2-2.3">
-              <p id="section-3.4.2-2.3.1">The client derives the deterministic Pairwise Sender Key K as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-2.5.1" class="relref">Section 2.5.1</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, with the following differences:<a href="#section-3.4.2-2.3.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.2-2.3.1">The client derives the deterministic Pairwise Sender Key K as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-2.5.1" class="relref">Section 2.5.1</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, with the following differences:<a href="#section-3.4.2-2.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.4.2-2.3.2.1">
                   <p id="section-3.4.2-2.3.2.1.1">The Sender Key of the Deterministic Client is used as the first argument of the HMAC-based Key Derivation Function (HKDF).<a href="#section-3.4.2-2.3.2.1.1" class="pilcrow">¶</a></p>
@@ -1654,10 +1654,10 @@ Note that an actual IKM-Sender cannot be obtained, since there is no authenticat
               <p id="section-3.4.2-2.5.1">The client <span class="bcp14">MAY</span> include an Inner Observe Option set to 0 (register) to be protected with Group OSCORE, even if no observation is intended <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> (see <a href="#sec-deterministic-requests-unprotected" class="auto internal xref">Section 3.1</a>).<a href="#section-3.4.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.2-2.6">
-              <p id="section-3.4.2-2.6.1">The client protects the request using the pairwise mode of Group OSCORE as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8.3" class="relref">Section 8.3</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, using the AEAD nonce from Step 1, the deterministic Pairwise Sender Key K from Step 3 as the AEAD encryption key, and the finalized AAD.<a href="#section-3.4.2-2.6.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.2-2.6.1">The client protects the request using the pairwise mode of Group OSCORE as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8.3" class="relref">Section 8.3</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, using the AEAD nonce from Step 1, the deterministic Pairwise Sender Key K from Step 3 as the AEAD encryption key, and the finalized AAD.<a href="#section-3.4.2-2.6.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.2-2.7">
-              <p id="section-3.4.2-2.7.1">The client <span class="bcp14">MUST NOT</span> include an unprotected (outer) Observe Option if no observation is intended, even in the case that an Inner Observe Option was included at Step 5.<a href="#section-3.4.2-2.7.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.2-2.7.1">The client <span class="bcp14">MUST NOT</span> include an unprotected (Outer) Observe Option if no observation is intended, even in the case that an Inner Observe Option was included at Step 5.<a href="#section-3.4.2-2.7.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.2-2.8">
               <p id="section-3.4.2-2.8.1">The client <span class="bcp14">MUST</span> set 0.05 (FETCH) <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span> as the Outer Code of the protected request to make it usable for a proxy's cache, even if no observation is intended.<a href="#section-3.4.2-2.8.1" class="pilcrow">¶</a></p>
@@ -1665,7 +1665,7 @@ Note that an actual IKM-Sender cannot be obtained, since there is no authenticat
           </ol>
 <p id="section-3.4.2-3">The result is the Deterministic Request to be sent.<a href="#section-3.4.2-3" class="pilcrow">¶</a></p>
 <p id="section-3.4.2-4">Since the encryption key K is derived using material from the whole plain CoAP request, this (key, nonce) pair is only used for this very message, which is deterministically encrypted unless there is a hash collision between two Deterministic Requests.<a href="#section-3.4.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.4.2-5">The deterministic encryption requires that the AEAD algorithm used is deterministic in itself. This is the case for all the AEAD algorithms currently registered with COSE in the "COSE Algorithms" registry <span>[<a href="#IANA.COSE.Algorithms" class="cite xref">IANA.COSE.Algorithms</a>]</span>. For future algorithms, a flag in the that registry is to be added.<a href="#section-3.4.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.4.2-5">The deterministic encryption requires that the AEAD algorithm used is deterministic in itself. This is the case for all the AEAD algorithms currently registered for COSE in the "COSE Algorithms" registry <span>[<a href="#COSE.Algs" class="cite xref">COSE.Algs</a>]</span>. For future algorithms, a flag is to be added in the entries of that registry.<a href="#section-3.4.2-5" class="pilcrow">¶</a></p>
 <p id="section-3.4.2-6">Note that, while the process defined above is based on the pairwise mode of Group OSCORE, no information about the server takes part in the key derivation or is included in the AAD. This is intentional, since it allows sending a Deterministic Request to multiple servers at once (see <a href="#det-req-one-to-many" class="auto internal xref">Section 3.4.5</a>). On the other hand, it requires later checks at the client when verifying a response to a Deterministic Request (see <a href="#ssec-use-deterministic-requests-response" class="auto internal xref">Section 3.4.4</a>).<a href="#section-3.4.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1675,7 +1675,7 @@ Note that an actual IKM-Sender cannot be obtained, since there is no authenticat
 <a href="#section-3.4.3" class="section-number selfRef">3.4.3. </a><a href="#name-server-processing-of-determ" class="section-name selfRef">Server Processing of Deterministic Requests</a>
           </h4>
 <p id="section-3.4.3-1">Upon receiving a Deterministic Request, a server performs the following actions.<a href="#section-3.4.3-1" class="pilcrow">¶</a></p>
-<p id="section-3.4.3-2">A server that does not support Deterministic Requests would not be able to derive the necessary Recipient Context at Step 4 below, and thus will fail decrypting and verifying the request.<a href="#section-3.4.3-2" class="pilcrow">¶</a></p>
+<p id="section-3.4.3-2">A server that does not support Deterministic Requests would not be able to derive the necessary Recipient Context at Step 4 below, and thus it will fail decrypting and verifying the request.<a href="#section-3.4.3-2" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.4.3-3">
 <li id="section-3.4.3-3.1">
               <p id="section-3.4.3-3.1.1">If not already available, the server retrieves the information about the Deterministic Client from the Group Manager and derives the Sender Key of the Deterministic Client.<a href="#section-3.4.3-3.1.1" class="pilcrow">¶</a></p>
@@ -1683,7 +1683,7 @@ Note that an actual IKM-Sender cannot be obtained, since there is no authenticat
             <li id="section-3.4.3-3.2">
               <p id="section-3.4.3-3.2.1">The server recognizes the request to be a Deterministic Request, due to the presence of the Request-Hash Option and to the 'kid' parameter of the OSCORE Option that is set to the Sender ID of the Deterministic Client.<a href="#section-3.4.3-3.2.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.3-3.2.2">
-If the 'kid' parameter of the OSCORE Option specifies a different Sender ID than the one of the Deterministic Client, the server <span class="bcp14">MUST NOT</span> take the following steps and instead processes the request as per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8.4" class="relref">Section 8.4</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>.<a href="#section-3.4.3-3.2.2" class="pilcrow">¶</a></p>
+If the 'kid' parameter of the OSCORE Option specifies a different Sender ID than the one of the Deterministic Client, the server <span class="bcp14">MUST NOT</span> take the following steps and instead processes the request as per <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8.4" class="relref">Section 8.4</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>.<a href="#section-3.4.3-3.2.2" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.3-3.3">
               <p id="section-3.4.3-3.3.1">The server retrieves the hash H from the Request-Hash Option.<a href="#section-3.4.3-3.3.1" class="pilcrow">¶</a></p>
@@ -1695,13 +1695,13 @@ If the 'kid' parameter of the OSCORE Option specifies a different Sender ID than
                   <p id="section-3.4.3-3.4.2.1.1">The Recipient ID is the Sender ID of the Deterministic Client.<a href="#section-3.4.3-3.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.4.3-3.4.2.2">
-                  <p id="section-3.4.3-3.4.2.2.1">The deterministic Pairwise Recipient Key K is derived as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-2.5.1" class="relref">Section 2.5.1</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, with the following differences:<a href="#section-3.4.3-3.4.2.2.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.4.3-3.4.2.2.1">The deterministic Pairwise Recipient Key K is derived as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-2.5.1" class="relref">Section 2.5.1</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, with the following differences:<a href="#section-3.4.3-3.4.2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.4.3-3.4.2.2.2.1">
-                      <p id="section-3.4.3-3.4.2.2.2.1.1">The Recipient Key associated with the Deterministic Client (i.e., the Sender Key of the Deterministic Client) is used as the first argument of the HMAC-based Key Derivation Function (HKDF).<a href="#section-3.4.3-3.4.2.2.2.1.1" class="pilcrow">¶</a></p>
+                      <p id="section-3.4.3-3.4.2.2.2.1.1">The Recipient Key associated with the Deterministic Client (i.e., the Sender Key of the Deterministic Client) is used as the first argument of the HKDF.<a href="#section-3.4.3-3.4.2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                     <li class="normal" id="section-3.4.3-3.4.2.2.2.2">
-                      <p id="section-3.4.3-3.4.2.2.2.2.1">The hash H retrieved at Step 3 is used as the second argument IKM-Recipient of the HKDF, i.e., as a pseudo Input Keying Material (IKM).<a href="#section-3.4.3-3.4.2.2.2.2.1" class="pilcrow">¶</a></p>
+                      <p id="section-3.4.3-3.4.2.2.2.2.1">The hash H retrieved at Step 3 is used as the second argument IKM-Recipient of the HKDF, i.e., as a pseudo IKM.<a href="#section-3.4.3-3.4.2.2.2.2.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.3-3.4.2.2.2.2.2">
 Note that an actual IKM-Recipient cannot be obtained, since there is no authentication credential (and public key included therein) associated with the Deterministic Client to be used as Recipient Authentication Credential and for computing an actual shared secret.<a href="#section-3.4.3-3.4.2.2.2.2.2" class="pilcrow">¶</a></p>
 </li>
@@ -1712,12 +1712,12 @@ Note that an actual IKM-Recipient cannot be obtained, since there is no authenti
 </li>
               </ul>
 <p id="section-3.4.3-3.4.3">
-Note that the server might already be storing a Recipient Context associated with the Deterministic Client, e.g., if that was established upon receiving a previous Deterministic Request in the OSCORE group, or already upon joining the OSCORE group.<a href="#section-3.4.3-3.4.3" class="pilcrow">¶</a></p>
+Note that the server might already be storing a Recipient Context associated with the Deterministic Client, e.g., if that was established upon receiving a previous Deterministic Request in the OSCORE group.<a href="#section-3.4.3-3.4.3" class="pilcrow">¶</a></p>
 <p id="section-3.4.3-3.4.4">
 In such a case, the present step consists only in the (re-)derivation of the deterministic Pairwise Recipient Key K within the considered Recipient Context, to be used for decrypting and verifying the present Deterministic Request.<a href="#section-3.4.3-3.4.4" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.3-3.5">
-              <p id="section-3.4.3-3.5.1">The server decrypts and verifies the Deterministic Request using the pairwise mode of Group OSCORE as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8.4" class="relref">Section 8.4</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> and the Recipient Context from Step 4, with the following differences:<a href="#section-3.4.3-3.5.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.3-3.5.1">The server decrypts and verifies the Deterministic Request using the pairwise mode of Group OSCORE as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8.4" class="relref">Section 8.4</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> and the Recipient Context from Step 4, with the following differences:<a href="#section-3.4.3-3.5.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.4.3-3.5.2.1">
                   <p id="section-3.4.3-3.5.2.1.1">When preparing the external_aad, the element 'sender_cred' in the aad_array takes the empty CBOR byte string (0x40).<a href="#section-3.4.3-3.5.2.1.1" class="pilcrow">¶</a></p>
@@ -1733,7 +1733,7 @@ In such a case, the present step consists only in the (re-)derivation of the det
 <li class="normal" id="section-3.4.3-5.1">
               <p id="section-3.4.3-5.1.1">Starting from the recovered plain CoAP request, the server <span class="bcp14">MUST</span> recompute the same hash that the client computed at Step 2 of <a href="#sssec-use-deterministic-requests-client-req" class="auto internal xref">Section 3.4.2</a>, according to the same process.<a href="#section-3.4.3-5.1.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.3-5.1.2">
-If the recomputed hash value differs from the value retrieved from the Request-Hash Option at Step 3 of the present <a href="#sssec-use-deterministic-requests-server-req" class="auto internal xref">Section 3.4.3</a>, the server <span class="bcp14">MUST</span> treat the request as invalid and <span class="bcp14">MAY</span> reply with an unprotected 4.00 (Bad Request) error response. The server <span class="bcp14">MAY</span> set an Outer Max-Age Option with value zero. The diagnostic payload <span class="bcp14">MAY</span> contain the string "Decryption failed".<a href="#section-3.4.3-5.1.2" class="pilcrow">¶</a></p>
+If the recomputed hash value differs from the value retrieved from the Request-Hash Option at Step 3 of the present <a href="#sssec-use-deterministic-requests-server-req" class="auto internal xref">Section 3.4.3</a>, the server <span class="bcp14">MUST</span> treat the request as invalid and <span class="bcp14">MAY</span> reply with an unprotected 4.00 (Bad Request) error response. In the error response, the server <span class="bcp14">MAY</span> set an Outer Max-Age Option with value zero and the diagnostic payload <span class="bcp14">MAY</span> contain the string "Decryption failed".<a href="#section-3.4.3-5.1.2" class="pilcrow">¶</a></p>
 <p id="section-3.4.3-5.1.3">
 This prevents an attacker that guessed a valid authentication tag for a given Request-Hash value to poison caches with incorrect responses.<a href="#section-3.4.3-5.1.3" class="pilcrow">¶</a></p>
 </li>
@@ -1752,8 +1752,8 @@ These checks replace the otherwise present requirement that the server needs to 
           <h4 id="name-response-to-a-deterministic">
 <a href="#section-3.4.4" class="section-number selfRef">3.4.4. </a><a href="#name-response-to-a-deterministic" class="section-name selfRef">Response to a Deterministic Request</a>
           </h4>
-<p id="section-3.4.4-1">When preparing a response to a Deterministic Request, the server treats the Request-Hash Option as a Class I option. The value of the Request-Hash Option <span class="bcp14">MUST</span> be equal to the value of the Request-Hash Option that was specified in the corresponding Deterministic Request. Since the client is aware of the Request-Hash value to expect in the response, the server usually elides the Request-Hash Option from the actually transmitted response.<a href="#section-3.4.4-1" class="pilcrow">¶</a></p>
-<p id="section-3.4.4-2">Treating the Request-Hash Option as a Class I option creates the request-response binding, thus ensuring that no mismatched responses can be successfully unprotected and verified by the client (see <a href="#oscore-nosourceauth" class="auto internal xref">Section 2</a>).<a href="#section-3.4.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.4.4-1">When preparing a response to a Deterministic Request, the server treats the Request-Hash Option as a Class I option for OSCORE. The value of the Request-Hash Option <span class="bcp14">MUST</span> be equal to the value of the Request-Hash Option that was specified in the corresponding Deterministic Request. Since the client is aware of the Request-Hash value to expect in the response, the server usually elides the Request-Hash Option from the actually transmitted response.<a href="#section-3.4.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.4-2">Treating the Request-Hash Option as a Class I option for OSCORE creates the request-response binding, thus ensuring that no mismatched responses can be successfully decrypted and verified by the client (see <a href="#oscore-nosourceauth" class="auto internal xref">Section 2</a>).<a href="#section-3.4.4-2" class="pilcrow">¶</a></p>
 <p id="section-3.4.4-3">The client <span class="bcp14">MUST</span> reject a response to a Deterministic Request, if the value of the Request-Hash Option included in the response is not equal to the value that was specified in the Request-Hash Option of that Deterministic Request.<a href="#section-3.4.4-3" class="pilcrow">¶</a></p>
 <p id="section-3.4.4-4">In order to compose a response to a Deterministic Request, the server performs the following actions.<a href="#section-3.4.4-4" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3.4.4-5">
@@ -1767,15 +1767,15 @@ These checks replace the otherwise present requirement that the server needs to 
               <p id="section-3.4.4-5.3.1">If the Deterministic Request included an Inner Observe Option but not an Outer Observe Option and the resource is observable <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>, the server <span class="bcp14">MUST</span> include an Inner Observe Option in the response.<a href="#section-3.4.4-5.3.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-5.4">
-              <p id="section-3.4.4-5.4.1">The server <span class="bcp14">MUST</span> protect the response using the group mode of Group OSCORE, as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7.3" class="relref">Section 7.3</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. This is required to ensure that the client can verify the source authentication of the response, since the "pairwise" key used for producing the Deterministic Request is actually shared among all the group members.<a href="#section-3.4.4-5.4.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.4-5.4.1">The server <span class="bcp14">MUST</span> protect the response using the group mode of Group OSCORE, as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7.3" class="relref">Section 7.3</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. This is required to ensure that the client can verify the source authentication of the response, since the "pairwise" key used for producing the Deterministic Request is actually shared among all the group members.<a href="#section-3.4.4-5.4.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.4-5.4.2">
-Note that the Request-Hash Option is treated as Class I here.<a href="#section-3.4.4-5.4.2" class="pilcrow">¶</a></p>
+Note that here the Request-Hash Option is treated as a Class I option for OSCORE.<a href="#section-3.4.4-5.4.2" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-5.5">
-              <p id="section-3.4.4-5.5.1">The server <span class="bcp14">MUST</span> include its Sender Sequence Number as Partial IV in the response and use it to build the nonce to protect the response. This is required since the server does not perform replay protection on the Deterministic Request (see <a href="#ssec-use-deterministic-requests-response" class="auto internal xref">Section 3.4.4</a>).<a href="#section-3.4.4-5.5.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.4-5.5.1">The server <span class="bcp14">MUST</span> include its Sender Sequence Number as the Partial IV in the OSCORE Option of the response and use it to build the nonce to protect the response. This is required since the server does not perform replay protection on the Deterministic Request (see <a href="#sssec-use-deterministic-requests-server-req" class="auto internal xref">Section 3.4.3</a>).<a href="#section-3.4.4-5.5.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-5.6">
-              <p id="section-3.4.4-5.6.1">The server <span class="bcp14">MUST</span> use 2.05 (Content) as Outer Code of the response even though the response is not necessarily an Observe notification <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>, in order to make the response cacheable.<a href="#section-3.4.4-5.6.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.4-5.6.1">The server <span class="bcp14">MUST</span> use 2.05 (Content) as the Outer Code of the response even though the response is not necessarily an Observe notification <span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span>, in order to make the response cacheable.<a href="#section-3.4.4-5.6.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-5.7">
               <p id="section-3.4.4-5.7.1">The server <span class="bcp14">SHOULD</span> remove the Request-Hash Option from the response before sending the response to the client, as per the general option mechanism defined in <a href="#ssec-request-hash-option" class="auto internal xref">Section 3.3</a>.<a href="#section-3.4.4-5.7.1" class="pilcrow">¶</a></p>
@@ -1798,12 +1798,12 @@ Note that the Request-Hash Option is treated as Class I here.<a href="#section-3
 Otherwise, the client <span class="bcp14">MUST</span> reject the response if the Option Value of the Request-Hash Option is different from the Option Value of the Request-Hash Option that was included in the Deterministic Request.<a href="#section-3.4.4-7.2.2" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-7.3">
-              <p id="section-3.4.4-7.3.1">The client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' either retrieved from the OSCORE Option of the response if present therein, or otherwise of the server to which the Deterministic Request was sent to. Then, the client decrypts and verifies the response using the group mode of Group OSCORE, as defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7.4" class="relref">Section 7.4</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. When verifying the response, the Request-Hash Option is treated as a Class I option.<a href="#section-3.4.4-7.3.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.4-7.3.1">The client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' either retrieved from the OSCORE Option of the response if present therein, or otherwise of the server to which the Deterministic Request was sent to. Then, the client decrypts and verifies the response using the group mode of Group OSCORE, as defined in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7.4" class="relref">Section 7.4</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. When verifying the response, the Request-Hash Option is treated as a Class I option for OSCORE.<a href="#section-3.4.4-7.3.1" class="pilcrow">¶</a></p>
 </li>
             <li id="section-3.4.4-7.4">
               <p id="section-3.4.4-7.4.1">If the Deterministic Request included an Inner Observe Option but not an Outer Observe option (see <a href="#sec-deterministic-requests-unprotected" class="auto internal xref">Section 3.1</a>), the client <span class="bcp14">MUST</span> silently ignore the Inner Observe Option in the response, which <span class="bcp14">MUST NOT</span> result in stopping the processing of the response.<a href="#section-3.4.4-7.4.1" class="pilcrow">¶</a></p>
 <p id="section-3.4.4-7.4.2">
-Note that this deviates from <span><a href="https://rfc-editor.org/rfc/rfc8613#section-4.1.3.5.2" class="relref">Section 4.1.3.5.2</a> of [<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, but it is limited to a very specific situation, where the client and server both know exactly what happens. This does not affect the use of Group OSCORE in other situations.<a href="#section-3.4.4-7.4.2" class="pilcrow">¶</a></p>
+Note that this deviates from <span><a href="https://rfc-editor.org/rfc/rfc8613#section-4.1.3.5.2" class="relref">Section 4.1.3.5.2</a> of [<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> but it is limited to a very specific situation, where both the client and the server know exactly what happens. This does not affect the use of Group OSCORE in other situations.<a href="#section-3.4.4-7.4.2" class="pilcrow">¶</a></p>
 </li>
           </ol>
 </section>
@@ -1813,16 +1813,16 @@ Note that this deviates from <span><a href="https://rfc-editor.org/rfc/rfc8613#s
           <h4 id="name-deterministic-requests-to-m">
 <a href="#section-3.4.5" class="section-number selfRef">3.4.5. </a><a href="#name-deterministic-requests-to-m" class="section-name selfRef">Deterministic Requests to Multiple Servers</a>
           </h4>
-<p id="section-3.4.5-1">A Deterministic Request can be sent to a CoAP group, e.g., over UDP and IP multicast <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>, thus targeting multiple servers at once.<a href="#section-3.4.5-1" class="pilcrow">¶</a></p>
+<p id="section-3.4.5-1">A Deterministic Request can be sent to a CoAP group, e.g., over UDP and IP multicast <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>, thus targeting multiple servers at once.<a href="#section-3.4.5-1" class="pilcrow">¶</a></p>
 <p id="section-3.4.5-2">To simplify key derivation, such a Deterministic Request is still created in the same way as a one-to-one request and still protected with the pairwise mode of Group OSCORE, as defined in <a href="#sssec-use-deterministic-requests-client-req" class="auto internal xref">Section 3.4.2</a>.<a href="#section-3.4.5-2" class="pilcrow">¶</a></p>
-<p id="section-3.4.5-3">Note that this deviates from the recommendation in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, since the Deterministic Request in this case is indeed intended to multiple recipients, but yet it is protected with the pairwise mode. However, this is limited to a very specific situation, where the client and servers both know exactly what happens. This does not affect the use of Group OSCORE in other situations.<a href="#section-3.4.5-3" class="pilcrow">¶</a></p>
-<p id="section-3.4.5-4">When a server receives a request from the Deterministic Client as addressed to a CoAP group, the server proceeds as defined in <a href="#sssec-use-deterministic-requests-server-req" class="auto internal xref">Section 3.4.3</a>, with the difference that it <span class="bcp14">MUST</span> include its own Sender ID in the response, as the 'kid' parameter of the OSCORE Option.<a href="#section-3.4.5-4" class="pilcrow">¶</a></p>
+<p id="section-3.4.5-3">Note that this deviates from the recommendation in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7" class="relref">Section 7</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, since the Deterministic Request in this case is indeed intended to multiple recipients, but yet it is protected with the pairwise mode. However, this is limited to a very specific situation, where both the client and the servers know exactly what happens. This does not affect the use of Group OSCORE in other situations.<a href="#section-3.4.5-3" class="pilcrow">¶</a></p>
+<p id="section-3.4.5-4">When a server receives a request from the Deterministic Client as addressed to a CoAP group, the server proceeds as defined in <a href="#sssec-use-deterministic-requests-server-req" class="auto internal xref">Section 3.4.3</a>, with the difference that it <span class="bcp14">MUST</span> include its own Sender ID as the 'kid' in the OSCORE Option of the response.<a href="#section-3.4.5-4" class="pilcrow">¶</a></p>
 <p id="section-3.4.5-5">Although it is normally optional for the server to include its Sender ID when replying to a request that is protected with the pairwise mode, it is required in this case for allowing the client to retrieve the Recipient Context associated with the server originating the response.<a href="#section-3.4.5-5" class="pilcrow">¶</a></p>
-<p id="section-3.4.5-6">If a server is a member of a CoAP group, and it fails to successfully decrypt and verify an incoming Deterministic Request, then it is <span class="bcp14">RECOMMENDED</span> for that server to not reply with an error response, in the case that the server verifies that the Deterministic Request was sent to the CoAP group (e.g., to the associated IP multicast address) or in the case that the server is not able to verify that altogether.<a href="#section-3.4.5-6" class="pilcrow">¶</a></p>
+<p id="section-3.4.5-6">If a server is a member of a CoAP group and fails to successfully decrypt and verify an incoming Deterministic Request, it is <span class="bcp14">RECOMMENDED</span> for that server to not reply with an error response, in the case that the server verifies that the Deterministic Request was sent to the CoAP group (e.g., to the associated IP multicast address) or in the case that the server is not able to verify that altogether.<a href="#section-3.4.5-6" class="pilcrow">¶</a></p>
 <p id="section-3.4.5-7">When the client receives a response to a Deterministic Request that it sent to a CoAP group, the client performs the same actions defined in <a href="#ssec-use-deterministic-requests-response" class="auto internal xref">Section 3.4.4</a>, with the following differences:<a href="#section-3.4.5-7" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.4.5-8.1">
-              <p id="section-3.4.5-8.1.1">At Step 1, if the response does not include a 'kid' in the OSCORE Option, the client <span class="bcp14">MUST</span> reject the response. Otherwise, no verification of the 'kid' is performed.<a href="#section-3.4.5-8.1.1" class="pilcrow">¶</a></p>
+              <p id="section-3.4.5-8.1.1">At Step 1, if the OSCORE Option in the response does not include a 'kid', the client <span class="bcp14">MUST</span> reject the response. Otherwise, no verification of the 'kid' is performed.<a href="#section-3.4.5-8.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-3.4.5-8.2">
               <p id="section-3.4.5-8.2.1">At Step 3, the client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' retrieved from the OSCORE Option of the response.<a href="#section-3.4.5-8.2.1" class="pilcrow">¶</a></p>
@@ -1843,10 +1843,10 @@ Note that this deviates from <span><a href="https://rfc-editor.org/rfc/rfc8613#s
 <p id="section-4-2">With reference to the 'key' parameter included in the Join Response defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-6.3" class="relref">Section 6.3</a> of [<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>, the Group_OSCORE_Input_Material object specified as its value contains also the two additional parameters 'det_senderId' and 'det_hash_alg'. These are registered in <a href="#ssec-iana-security-context-parameter-registry" class="auto internal xref">Section 7.2</a> of this document and are defined as follows:<a href="#section-4-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.1">
-          <p id="section-4-3.1.1">The 'det_senderId' parameter, if present, has as value the OSCORE Sender ID assigned to the Deterministic Client by the Group Manager. This parameter <span class="bcp14">MUST</span> be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter <span class="bcp14">MUST NOT</span> be present.<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.1.1">The 'det_senderId' parameter has as its value the OSCORE Sender ID assigned to the Deterministic Client by the Group Manager. This parameter <span class="bcp14">MUST</span> be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter <span class="bcp14">MUST NOT</span> be present.<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.2">
-          <p id="section-4-3.2.1">The 'det_hash_alg' parameter, if present, has as value the hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request. This parameter takes values from the "Value" column of the "COSE Algorithms" Registry <span>[<a href="#IANA.COSE.Algorithms" class="cite xref">IANA.COSE.Algorithms</a>]</span>. This parameter <span class="bcp14">MUST</span> be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter <span class="bcp14">MUST NOT</span> be present.<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.2.1">The 'det_hash_alg' parameter, specifying the hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request. This parameter takes values from the "Value" column of the "COSE Algorithms" Registry <span>[<a href="#COSE.Algs" class="cite xref">COSE.Algs</a>]</span>. This parameter <span class="bcp14">MUST</span> be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter <span class="bcp14">MUST NOT</span> be present.<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-4-4">The same extension above applies also to the 'key' parameter included in a Key Distribution Response (see Sections <a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-9.1.1" class="relref">9.1.1</a> and <a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-9.1.2" class="relref">9.1.2</a> of <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>).<a href="#section-4-4" class="pilcrow">¶</a></p>
@@ -1971,8 +1971,8 @@ to use this information as they see fit".<a href="#section-5-5" class="pilcrow">
       <h2 id="name-security-considerations">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-6-1">The same security considerations from <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span>, <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> hold for this document.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">The following elaborates on how, compared to <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, Deterministic Requests dispense with some of the Group OSCORE security properties, by just so much as to make caching possible.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-1">The same security considerations from <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span>, <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> apply for this document.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">The following elaborates on how, compared to <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, Deterministic Requests dispense with some of the Group OSCORE security properties, by just so much as to make caching possible.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6-3.1">
           <p id="section-6-3.1.1">A Deterministic Request is intrinsically designed to be replayed, as intended to be identically sent multiple times by multiple clients to the same server(s).<a href="#section-6-3.1.1" class="pilcrow">¶</a></p>
@@ -1994,13 +1994,13 @@ Just like for what concerns the lack of source authentication (see below), the s
         <li class="normal" id="section-6-3.2">
           <p id="section-6-3.2.1">Receiving a response to a Deterministic Request does not mean that the response was generated after the Deterministic Request was sent.<a href="#section-6-3.2.1" class="pilcrow">¶</a></p>
 <p id="section-6-3.2.2">
-However, a valid response to a Deterministic Request still contains two freshness statements:<a href="#section-6-3.2.2" class="pilcrow">¶</a></p>
+However, a valid response to a Deterministic Request still results in two freshness statements:<a href="#section-6-3.2.2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6-3.2.3.1">
-              <p id="section-6-3.2.3.1.1">It is more recent than any other response from the same group member that conveys a smaller sequence number as Partial IV.<a href="#section-6-3.2.3.1.1" class="pilcrow">¶</a></p>
+              <p id="section-6-3.2.3.1.1">The valid response is more recent than any other response from the same group member that is protected with the same Sender Key and conveys a smaller Sender Sequence Number as Partial IV.<a href="#section-6-3.2.3.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-6-3.2.3.2">
-              <p id="section-6-3.2.3.2.1">It is more recent than the original creation of the deterministic keying material in the Group OSCORE Security Context.<a href="#section-6-3.2.3.2.1" class="pilcrow">¶</a></p>
+              <p id="section-6-3.2.3.2.1">The valid response is more recent than the original creation of the Deterministic Client's Sender Key that was used when composing the Deterministic Request to which the valid response replies.<a href="#section-6-3.2.3.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -2014,9 +2014,9 @@ Just like for what concerns the acceptance of replayed Deterministic Requests (s
         <li class="normal" id="section-6-3.4">
           <p id="section-6-3.4.1">The privacy of Deterministic Requests is limited.<a href="#section-6-3.4.1" class="pilcrow">¶</a></p>
 <p id="section-6-3.4.2">
-An intermediary can determine that two Deterministic Requests from different clients are identical, and thus associate the different responses generated for them.<a href="#section-6-3.4.2" class="pilcrow">¶</a></p>
+An intermediary can determine that two Deterministic Requests from different clients are identical, and thus associate the different responses generated for those clients.<a href="#section-6-3.4.2" class="pilcrow">¶</a></p>
 <p id="section-6-3.4.3">
-If a server produces responses in reply to a Deterministic Request and those responses vary in size, the server can use the Padding Option defined in <a href="#sec-padding" class="auto internal xref">Appendix A</a> in order to hide when the response is changing.<a href="#section-6-3.4.3" class="pilcrow">¶</a></p>
+If a server produces responses in reply to a Deterministic Request and those responses vary in size, the server can use the CoAP Padding Option defined in <a href="#sec-padding" class="auto internal xref">Appendix A</a> to hide when the response is changing.<a href="#section-6-3.4.3" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-6-4">[ Editor's note: more on the verification of the Deterministic Request ]<a href="#section-6-4" class="pilcrow">¶</a></p>
@@ -2027,14 +2027,14 @@ If a server produces responses in reply to a Deterministic Request and those res
       <h2 id="name-iana-considerations">
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-7-1">Note to RFC Editor: Please replace "[RFC-XXXX]" with the RFC number of this document and delete this paragraph.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">This document has the following actions for IANA.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-1">This document has the following actions for IANA.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">Note to RFC Editor: Please replace "[RFC-XXXX]" with the RFC number of this document and delete this paragraph.<a href="#section-7-2" class="pilcrow">¶</a></p>
 <div id="iana-coap-options">
 <section id="section-7.1">
         <h3 id="name-coap-option-numbers-registr">
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-coap-option-numbers-registr" class="section-name selfRef">CoAP Option Numbers Registry</a>
         </h3>
-<p id="section-7.1-1">IANA is asked to add the following entries in the "CoAP Option Numbers" registry <span>[<a href="#IANA.CoAP.Option.Numbers" class="cite xref">IANA.CoAP.Option.Numbers</a>]</span> within the "Constrained RESTful Environments (CoRE) Parameters" registry group.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-1">IANA is asked to add the following entries in the "CoAP Option Numbers" registry <span>[<a href="#CoAP.Option.Numbers" class="cite xref">CoAP.Option.Numbers</a>]</span> within the "Constrained RESTful Environments (CoRE) Parameters" registry group.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
 <span id="name-registrations-in-the-coap-o"></span><div id="iana-coap-option-numbers-table">
 <table class="center" id="table-2">
           <caption>
@@ -2063,12 +2063,10 @@ If a server produces responses in reply to a Deterministic Request and those res
         </table>
 </div>
 <p id="section-7.1-3">Note to RFC Editor: Please remove the text following this note and within the present <a href="#iana-coap-options" class="auto internal xref">Section 7.1</a>. Then, please delete this note.<a href="#section-7.1-3" class="pilcrow">¶</a></p>
-<p id="section-7.1-4">[<a href="#section-7.1-4" class="pilcrow">¶</a></p>
-<p id="section-7.1-5">For the Request-Hash Option, the number suggested to IANA is 548.<a href="#section-7.1-5" class="pilcrow">¶</a></p>
-<p id="section-7.1-6">For the Padding Option, the option number is picked to be the highest number in the "Expert Review" range; the high option number allows it to follow practically all other options, and thus to be set when the final unpadded message length including all options is known. Therefore, the number suggested to IANA is 64988.<a href="#section-7.1-6" class="pilcrow">¶</a></p>
-<p id="section-7.1-7">Applications that make use of the "Experimental use" range and want to preserve that property are invited to pick the largest suitable experimental number (65532).<a href="#section-7.1-7" class="pilcrow">¶</a></p>
-<p id="section-7.1-8">Note that unless other high options are used, this means that padding a message adds an overhead of at least 3 bytes, i.e., 1 byte for the Option Delta/Length and two more bytes for the extended Option Delta (see <span><a href="https://rfc-editor.org/rfc/rfc7252#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>). This is considered acceptable overhead, given that the application has already chosen to prefer the privacy gains of padding over wire transfer length.<a href="#section-7.1-8" class="pilcrow">¶</a></p>
-<p id="section-7.1-9">]<a href="#section-7.1-9" class="pilcrow">¶</a></p>
+<p id="section-7.1-4">For the Request-Hash Option, the number suggested to IANA is 548.<a href="#section-7.1-4" class="pilcrow">¶</a></p>
+<p id="section-7.1-5">For the Padding Option, the option number is picked to be the highest number in the "Expert Review" range; the high option number allows it to follow practically all other options, and thus to be set when the final unpadded message length including all options is known. Therefore, the number suggested to IANA is 64988.<a href="#section-7.1-5" class="pilcrow">¶</a></p>
+<p id="section-7.1-6">Applications that make use of the "Experimental use" range and want to preserve that property are invited to pick the largest suitable experimental number (65532).<a href="#section-7.1-6" class="pilcrow">¶</a></p>
+<p id="section-7.1-7">Note that unless other high options are used, this means that padding a message adds an overhead of at least 3 bytes, i.e., 1 byte for the Option Delta/Length and two more bytes for the extended Option Delta (see <span><a href="https://rfc-editor.org/rfc/rfc7252#section-3.1" class="relref">Section 3.1</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>). This is considered acceptable overhead, given that the application has already chosen to prefer the privacy gains of padding over wire transfer length.<a href="#section-7.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ssec-iana-security-context-parameter-registry">
@@ -2076,7 +2074,7 @@ If a server produces responses in reply to a Deterministic Request and those res
         <h3 id="name-oscore-security-context-par">
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-oscore-security-context-par" class="section-name selfRef">OSCORE Security Context Parameters Registry</a>
         </h3>
-<p id="section-7.2-1">IANA is asked to add the following entries in the "OSCORE Security Context Parameters" registry <span>[<a href="#IANA.OSCORE.Sec.Ctx.Parameters" class="cite xref">IANA.OSCORE.Sec.Ctx.Parameters</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-1">IANA is asked to add the following entries in the "OSCORE Security Context Parameters" registry <span>[<a href="#OSCORE.Sec.Ctx.Params" class="cite xref">OSCORE.Sec.Ctx.Params</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7.2-2.1">
             <p id="section-7.2-2.1.1">Name: det_senderId<a href="#section-7.2-2.1.1" class="pilcrow">¶</a></p>
@@ -2109,7 +2107,7 @@ If a server produces responses in reply to a Deterministic Request and those res
             <p id="section-7.2-4.3.1">CBOR Type: text string / integer<a href="#section-7.2-4.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-7.2-4.4">
-            <p id="section-7.2-4.4.1">Registry: <span>[<a href="#IANA.COSE.Algorithms" class="cite xref">IANA.COSE.Algorithms</a>]</span> Values (Hash)<a href="#section-7.2-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-7.2-4.4.1">Registry: <span>[<a href="#COSE.Algs" class="cite xref">COSE.Algs</a>]</span> Values (Hash)<a href="#section-7.2-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-7.2-4.5">
             <p id="section-7.2-4.5.1">Description: Hash algorithm to use in an OSCORE group when producing a Deterministic Request<a href="#section-7.2-4.5.1" class="pilcrow">¶</a></p>
@@ -2133,23 +2131,15 @@ If a server produces responses in reply to a Deterministic Request and those res
 <a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.ietf-core-groupcomm-bis">[I-D.ietf-core-groupcomm-bis]</dt>
-        <dd>
-<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-groupcomm-bis-18</span>, <time datetime="2026-02-10" class="refDate">10 February 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18">https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-core-oscore-groupcomm">[I-D.ietf-core-oscore-groupcomm]</dt>
-        <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Mattsson, J. P.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-oscore-groupcomm-28</span>, <time datetime="2025-12-23" class="refDate">23 December 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28">https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.CoAP.Option.Numbers">[IANA.CoAP.Option.Numbers]</dt>
+<dt id="CoAP.Option.Numbers">[CoAP.Option.Numbers]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"CoAP Option Numbers"</span>, <span>&lt;<a href="https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#option-numbers">https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#option-numbers</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="IANA.COSE.Algorithms">[IANA.COSE.Algorithms]</dt>
+<dt id="COSE.Algs">[COSE.Algs]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"COSE Algorithms"</span>, <span>&lt;<a href="https://www.iana.org/assignments/cose/cose.xhtml#algorithms">https://www.iana.org/assignments/cose/cose.xhtml#algorithms</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="IANA.OSCORE.Sec.Ctx.Parameters">[IANA.OSCORE.Sec.Ctx.Parameters]</dt>
+<dt id="OSCORE.Sec.Ctx.Params">[OSCORE.Sec.Ctx.Params]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"OSCORE Security Context Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/ace/ace.xhtml#oscore-security-context-parameters">https://www.iana.org/assignments/ace/ace.xhtml#oscore-security-context-parameters</a>&gt;</span>. </dd>
 <dd class="break"></dd>
@@ -2202,8 +2192,16 @@ If a server produces responses in reply to a Deterministic Request and those res
 <span class="refAuthor">Schaad, J.</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE): Initial Algorithms"</span>, <span class="seriesInfo">RFC 9053</span>, <span class="seriesInfo">DOI 10.17487/RFC9053</span>, <time datetime="2022-08" class="refDate">August 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9053">https://www.rfc-editor.org/rfc/rfc9053</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9175">[RFC9175]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Amsüss, C.</span>, <span class="refAuthor">Preuß Mattsson, J.</span>, and <span class="refAuthor">G. Selander</span>, <span class="refTitle">"Constrained Application Protocol (CoAP): Echo, Request-Tag, and Token Processing"</span>, <span class="seriesInfo">RFC 9175</span>, <span class="seriesInfo">DOI 10.17487/RFC9175</span>, <time datetime="2022-02" class="refDate">February 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9175">https://www.rfc-editor.org/rfc/rfc9175</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10020">[RFC10020]</dt>
+        <dd>
+<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 10020</span>, <span class="seriesInfo">DOI 10.17487/RFC10020</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10020">https://www.rfc-editor.org/rfc/rfc10020</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10021">[RFC10021]</dt>
+      <dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Preuß Mattsson, J.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="seriesInfo">RFC 10021</span>, <span class="seriesInfo">DOI 10.17487/RFC10021</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10021">https://www.rfc-editor.org/rfc/rfc10021</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2232,15 +2230,15 @@ If a server produces responses in reply to a Deterministic Request and those res
 <dd class="break"></dd>
 <dt id="I-D.ietf-core-multicast-notifications-proxy">[I-D.ietf-core-multicast-notifications-proxy]</dt>
         <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Höglund, R.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Using Proxies for Observe Notifications as CoAP Multicast Responses"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-multicast-notifications-proxy-01</span>, <time datetime="2026-04-22" class="refDate">22 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-01">https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Höglund, R.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Using Proxies for Observe Notifications as CoAP Multicast Responses"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-multicast-notifications-proxy-03</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-03">https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-core-observe-multicast-notifications">[I-D.ietf-core-observe-multicast-notifications]</dt>
         <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Höglund, R.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Observe Notifications as CoAP Multicast Responses"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-observe-multicast-notifications-14</span>, <time datetime="2026-04-22" class="refDate">22 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-observe-multicast-notifications-14">https://datatracker.ietf.org/doc/html/draft-ietf-core-observe-multicast-notifications-14</a>&gt;</span>. </dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Höglund, R.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Observe Notifications as CoAP Multicast Responses"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-observe-multicast-notifications-17</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-observe-multicast-notifications-17">https://datatracker.ietf.org/doc/html/draft-ietf-core-observe-multicast-notifications-17</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-core-responses">[I-D.ietf-core-responses]</dt>
         <dd>
-<span class="refAuthor">Bormann, C.</span> and <span class="refAuthor">C. Amsüss</span>, <span class="refTitle">"CoAP: Non-traditional response forms"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-responses-00</span>, <time datetime="2026-01-12" class="refDate">12 January 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-responses-00">https://datatracker.ietf.org/doc/html/draft-ietf-core-responses-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Bormann, C.</span> and <span class="refAuthor">C. Amsüss</span>, <span class="refTitle">"CoAP: Non-traditional Response Forms"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-responses-01</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-responses-01">https://datatracker.ietf.org/doc/html/draft-ietf-core-responses-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="ICN-paper">[ICN-paper]</dt>
         <dd>
@@ -2319,7 +2317,7 @@ If a server produces responses in reply to a Deterministic Request and those res
           </tbody>
         </table>
 </div>
-<p id="appendix-A.1-3">The Padding Option is treated as Class E for OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, which makes it indistinguishable from other Class E options or from the message payload to third parties.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3">The Padding Option is treated as a Class E option for OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, which makes it indistinguishable from other Class E options or from the message payload to third parties.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="using-and-processing-the-padding-option">
@@ -2327,7 +2325,7 @@ If a server produces responses in reply to a Deterministic Request and those res
         <h3 id="name-using-and-processing-the-pa">
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-using-and-processing-the-pa" class="section-name selfRef">Using and Processing the Padding Option</a>
         </h3>
-<p id="appendix-A.2-1">A server that produces different responses of different length for a given class of requests might wish to produce responses of consistent length, typically to hide the variation from anyone but the intended recipient. In such a case, the server can pick a length that all possible responses can be padded to, and set the Padding Option with a suitable all-zero Option Value in all responses to that class of requests.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-1">A server that produces different responses of different length for a given class of requests might wish to produce responses of consistent length, typically to hide length variations from anyone but the intended recipient. In such a case, the server can pick a length that all possible responses can be padded to, and then set the Padding Option to a suitable all-zero Option Value in all responses to that class of requests.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-2">Likewise, a client can decide on a class of requests that it pads to reach a consistent length. This has considerably less efficacy and applicability when applied to Deterministic Requests. That is: an external observer can group together different requests even if they are of the same length; and padding would hinder convergence on a single Consensus Request, thus requiring all users of the same Group OSCORE Security Context to agree in advance on the same total length for the requests.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-3">Any party receiving a Padding Option <span class="bcp14">MUST</span> ignore it.
 In particular, a server <span class="bcp14">MUST NOT</span> make its choice of padding a response dependent on any padding present in the corresponding request.
@@ -2361,10 +2359,10 @@ The client also verifies that the request URI is identical between the original 
       <h2 id="name-application-for-more-effici">
 <a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-application-for-more-effici" class="section-name selfRef">Application for More Efficient End-to-End Protected Multicast Notifications</a>
       </h2>
-<p id="appendix-C-1">The specification <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span> defines how a CoAP server can serve all clients observing a same resource at once, by sending notifications over multicast. As described in <span>[<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span>, the approach supports the possible presence of intermediaries such as proxies, also if Group OSCORE is used to protect notifications end-to-end.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<p id="appendix-C-2">However, comparing the "Example with a Proxy" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-01#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span> and the "Example with a Proxy and with Group OSCORE" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-01#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span> shows that, when using Group OSCORE, more requests need to reach the server. This is because every client originally protects its Observation request individually, and thus it needs a custom response served to obtain the Phantom Request as a Ticket Request.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
-<p id="appendix-C-3">If the clients send their requests as the same Deterministic Request, then the server can use these requests as Ticket Requests as well. Thus, there is no need for the server to provide a same Phantom Request to each client.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
-<p id="appendix-C-4">Instead, the server can send a single, unprotected Informative Response - very much like in the example without Group OSCORE - hence setting the proxy up and optionally providing also the latest notification along the way. The proxy can thus be configured by the server following the first request from the clients, after which it has an active observation and a fresh cache entry in time for the second client to arrive. This is shown by the "Example with a Proxy and with Deterministic Requests" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-01#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span>.<a href="#appendix-C-4" class="pilcrow">¶</a></p>
+<p id="appendix-C-1">The specification <span>[<a href="#I-D.ietf-core-observe-multicast-notifications" class="cite xref">I-D.ietf-core-observe-multicast-notifications</a>]</span> defines how a CoAP server can serve all clients observing the same resource at once, by sending notifications over multicast. As described in <span>[<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span>, the approach supports the possible presence of intermediaries such as proxies, also if Group OSCORE is used to protect notifications end-to-end.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">However, comparing the "Example with a Proxy" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-03#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span> and the "Example with a Proxy and with Group OSCORE" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-03#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span> shows that, when using Group OSCORE, more requests need to reach the server. This is because every client originally protects its observation request individually, hence it needs a custom response served to obtain the Phantom Request as a Ticket Request.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-3">If the clients send their requests as the same Deterministic Request, then the server can use these requests as Ticket Requests as well. Thus, there is no need for the server to provide the same Phantom Request to each client.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+<p id="appendix-C-4">Instead, the server can send a single, unprotected Informative Response - very much like in the example without Group OSCORE - hence setting the proxy up and optionally providing also the latest notification along the way. The proxy can thus be configured by the server following the first request from a client, after which the proxy has an active observation and a fresh cache entry in time for when the second client arrives. This is shown by the "Example with a Proxy and with Deterministic Requests" in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-multicast-notifications-proxy-03#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-multicast-notifications-proxy" class="cite xref">I-D.ietf-core-multicast-notifications-proxy</a>]</span>.<a href="#appendix-C-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="open-questions">
@@ -2422,9 +2420,9 @@ Hashes could also be used in a truncated form for that
 <a href="#appendix-F" class="section-number selfRef">Appendix F. </a><a href="#name-test-vectors" class="section-name selfRef">Test Vectors</a>
       </h2>
 <p id="appendix-F-1">This appendix includes test vectors for an example where the method defined in this document is used.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
-<p id="appendix-F-2">In the following, a CoAP Client C and a CoAP Server S are member of the same OSCORE group, and they exchange Deterministic Requests and corresponding responses.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
+<p id="appendix-F-2">In the following, a CoAP client C and a CoAP server S are members of the same OSCORE group, within which they exchange Deterministic Requests and corresponding responses.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
 <p id="appendix-F-3">Note that, while they are consistent with the presented example, the values of the Token and Message ID in the CoAP messages are only indicative, as they are subject to change throughout different message exchanges.<a href="#appendix-F-3" class="pilcrow">¶</a></p>
-<p id="appendix-F-4">The considered authentication credentials of the CoAP Server S and of the Group Manager are CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>. Both authentication credentials as well as the aad_array used through the Group OSCORE processing are also expressed in CBOR extended diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>.<a href="#appendix-F-4" class="pilcrow">¶</a></p>
+<p id="appendix-F-4">The considered authentication credentials of the CoAP server S and of the Group Manager are CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>. Both authentication credentials as well as the aad_array used through the Group OSCORE processing are also expressed in CBOR extended diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span> ("diagnostic notation").<a href="#appendix-F-4" class="pilcrow">¶</a></p>
 <div id="setup">
 <section id="appendix-F.1">
         <h3 id="name-setup">
@@ -2445,7 +2443,7 @@ Hashes could also be used in a truncated form for that
             <p id="appendix-F.1-2.4.1">Signature Algorithm: EdDSA (used with curve Ed25519) (-8, 6)<a href="#appendix-F.1-2.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-F.1-2.5">
-            <p id="appendix-F.1-2.5.1">Pairwise Key Agreement Algorithm: ECDH-SS-HKDF-256 (used with curve X25519) (-27, 4)<a href="#appendix-F.1-2.5.1" class="pilcrow">¶</a></p>
+            <p id="appendix-F.1-2.5.1">Pairwise Key Agreement Algorithm: ECDH-SS + HKDF-256 (used with curve X25519) (-27, 4)<a href="#appendix-F.1-2.5.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-F.1-2.6">
             <p id="appendix-F.1-2.6.1">Hash algorithm for Deterministic Requests: SHA-256 (-16)<a href="#appendix-F.1-2.6.1" class="pilcrow">¶</a></p>
@@ -2501,7 +2499,7 @@ Hashes could also be used in a truncated form for that
 </div>
 <ul class="normal">
 <li class="normal" id="appendix-F.1-12.1">
-            <p id="appendix-F.1-12.1.1">Server's authentication credential as CCS (CBOR diagnostic notation):<a href="#appendix-F.1-12.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-F.1-12.1.1">Server's authentication credential as a CCS (CBOR diagnostic notation):<a href="#appendix-F.1-12.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div class="lang-cbor-diag sourcecode" id="appendix-F.1-13">
@@ -2524,7 +2522,7 @@ Hashes could also be used in a truncated form for that
 </div>
 <ul class="normal">
 <li class="normal" id="appendix-F.1-14.1">
-            <p id="appendix-F.1-14.1.1">Server's authentication credential as CCS (serialization) (118 bytes):<a href="#appendix-F.1-14.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-F.1-14.1.1">Server's authentication credential as a CCS (serialization) (118 bytes):<a href="#appendix-F.1-14.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div class="alignLeft art-text artwork" id="appendix-F.1-15">
@@ -2548,7 +2546,7 @@ Hashes could also be used in a truncated form for that
 </div>
 <ul class="normal">
 <li class="normal" id="appendix-F.1-18.1">
-            <p id="appendix-F.1-18.1.1">Group Manager's authentication credential as CCS (CBOR diagnostic notation):<a href="#appendix-F.1-18.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-F.1-18.1.1">Group Manager's authentication credential as a CCS (CBOR diagnostic notation):<a href="#appendix-F.1-18.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div class="lang-cbor-diag sourcecode" id="appendix-F.1-19">
@@ -2571,7 +2569,7 @@ Hashes could also be used in a truncated form for that
 </div>
 <ul class="normal">
 <li class="normal" id="appendix-F.1-20.1">
-            <p id="appendix-F.1-20.1.1">Group Manager's authentication credential as CCS (serialization) (124 bytes):<a href="#appendix-F.1-20.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-F.1-20.1.1">Group Manager's authentication credential as a CCS (serialization) (124 bytes):<a href="#appendix-F.1-20.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div class="alignLeft art-text artwork" id="appendix-F.1-21">
@@ -2784,7 +2782,7 @@ Hashes could also be used in a truncated form for that
    0x65bcd5d5edf413497bfdeec8975e2acafa702b45
 </pre><a href="#appendix-F.2-40" class="pilcrow">¶</a>
 </div>
-<p id="appendix-F.2-41">From there, the protected CoAP request as Deterministic Request (76 bytes):<a href="#appendix-F.2-41" class="pilcrow">¶</a></p>
+<p id="appendix-F.2-41">From there, the protected CoAP request as a Deterministic Request (76 bytes):<a href="#appendix-F.2-41" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-F.2-42">
 <pre>
 0x48059483f0aeef1c796812a096190002dd11dced010e13404b3a7c9f8c878a
@@ -2827,7 +2825,7 @@ Hashes could also be used in a truncated form for that
   2e2049443a203432 (Payload - 8 bytes)
 </pre><a href="#appendix-F.3-3" class="pilcrow">¶</a>
 </div>
-<p id="appendix-F.3-4">The server protects the CoAP response above as follows. When doing so, the server: does not include an Inner Observe option; includes its own Sender ID in the 'kid' of the OSCORE option; elides the Request-Hash Option from the response.<a href="#appendix-F.3-4" class="pilcrow">¶</a></p>
+<p id="appendix-F.3-4">The server protects the CoAP response above as follows. When doing so, the server: does not include an Inner Observe Option; includes its own Sender ID in the 'kid' of the OSCORE Option; elides the Request-Hash Option from the response.<a href="#appendix-F.3-4" class="pilcrow">¶</a></p>
 <p id="appendix-F.3-5"></p>
 <p id="appendix-F.3-6">The following information is used to protect the response.<a href="#appendix-F.3-6" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -3068,64 +3066,82 @@ Hashes could also be used in a truncated form for that
 <a href="#appendix-G" class="section-number selfRef">Appendix G. </a><a href="#name-document-updates" class="section-name selfRef">Document Updates</a>
       </h2>
 <p id="appendix-G-1">This section is to be removed before publishing as an RFC.<a href="#appendix-G-1" class="pilcrow">¶</a></p>
-<div id="sec-01-02">
+<div id="sec-02-03">
 <section id="appendix-G.1">
-        <h3 id="name-version-01-to-02">
-<a href="#appendix-G.1" class="section-number selfRef">G.1. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
+        <h3 id="name-version-02-to-03">
+<a href="#appendix-G.1" class="section-number selfRef">G.1. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-G.1-1.1">
-            <p id="appendix-G.1-1.1.1">Shortened title.<a href="#appendix-G.1-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.1-1.1.1">Clarifications about message processing and security properties.<a href="#appendix-G.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-G.1-1.2">
-            <p id="appendix-G.1-1.2.1">Removed some old Editor's notes.<a href="#appendix-G.1-1.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.1-1.2.1">Updated references.<a href="#appendix-G.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-G.1-1.3">
-            <p id="appendix-G.1-1.3.1">Updated references.<a href="#appendix-G.1-1.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-G.1-1.4">
-            <p id="appendix-G.1-1.4.1">Fixed/improved presentation of:<a href="#appendix-G.1-1.4.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-G.1-1.4.2.1">
-                <p id="appendix-G.1-1.4.2.1.1">Processing of a Deterministic Request at the server.<a href="#appendix-G.1-1.4.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="appendix-G.1-1.4.2.2">
-                <p id="appendix-G.1-1.4.2.2.1">Composition of the response to a Deterministic Request at the server.<a href="#appendix-G.1-1.4.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="appendix-G.1-1.4.2.3">
-                <p id="appendix-G.1-1.4.2.3.1">Processing of the response to a Deterministic Request at the client.<a href="#appendix-G.1-1.4.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
-</li>
-          <li class="normal" id="appendix-G.1-1.5">
-            <p id="appendix-G.1-1.5.1">Minor clarifications and editorial improvements.<a href="#appendix-G.1-1.5.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.1-1.3.1">Editorial fixes and improvements.<a href="#appendix-G.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="sec-00-01">
+<div id="sec-01-02">
 <section id="appendix-G.2">
-        <h3 id="name-version-00-to-01">
-<a href="#appendix-G.2" class="section-number selfRef">G.2. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
+        <h3 id="name-version-01-to-02">
+<a href="#appendix-G.2" class="section-number selfRef">G.2. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-G.2-1.1">
-            <p id="appendix-G.2-1.1.1">Updated title.<a href="#appendix-G.2-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.2-1.1.1">Shortened title.<a href="#appendix-G.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-G.2-1.2">
-            <p id="appendix-G.2-1.2.1">Revised abstract and first part of the introduction.<a href="#appendix-G.2-1.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.2-1.2.1">Removed some old Editor's notes.<a href="#appendix-G.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-G.2-1.3">
             <p id="appendix-G.2-1.3.1">Updated references.<a href="#appendix-G.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-G.2-1.4">
-            <p id="appendix-G.2-1.4.1">Suggested values for IANA registrations.<a href="#appendix-G.2-1.4.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.2-1.4.1">Fixed/improved presentation of:<a href="#appendix-G.2-1.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-G.2-1.4.2.1">
+                <p id="appendix-G.2-1.4.2.1.1">Processing of a Deterministic Request at the server.<a href="#appendix-G.2-1.4.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-G.2-1.4.2.2">
+                <p id="appendix-G.2-1.4.2.2.1">Composition of the response to a Deterministic Request at the server.<a href="#appendix-G.2-1.4.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-G.2-1.4.2.3">
+                <p id="appendix-G.2-1.4.2.3.1">Processing of the response to a Deterministic Request at the client.<a href="#appendix-G.2-1.4.2.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
 </li>
           <li class="normal" id="appendix-G.2-1.5">
-            <p id="appendix-G.2-1.5.1">Removed changelog for the individual submission document.<a href="#appendix-G.2-1.5.1" class="pilcrow">¶</a></p>
+            <p id="appendix-G.2-1.5.1">Minor clarifications and editorial improvements.<a href="#appendix-G.2-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-G.2-1.6">
-            <p id="appendix-G.2-1.6.1">Minor clarifications and editorial improvements.<a href="#appendix-G.2-1.6.1" class="pilcrow">¶</a></p>
+        </ul>
+</section>
+</div>
+<div id="sec-00-01">
+<section id="appendix-G.3">
+        <h3 id="name-version-00-to-01">
+<a href="#appendix-G.3" class="section-number selfRef">G.3. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-G.3-1.1">
+            <p id="appendix-G.3-1.1.1">Updated title.<a href="#appendix-G.3-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-G.3-1.2">
+            <p id="appendix-G.3-1.2.1">Revised abstract and first part of the introduction.<a href="#appendix-G.3-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-G.3-1.3">
+            <p id="appendix-G.3-1.3.1">Updated references.<a href="#appendix-G.3-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-G.3-1.4">
+            <p id="appendix-G.3-1.4.1">Suggested values for IANA registrations.<a href="#appendix-G.3-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-G.3-1.5">
+            <p id="appendix-G.3-1.5.1">Removed changelog for the individual submission document.<a href="#appendix-G.3-1.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-G.3-1.6">
+            <p id="appendix-G.3-1.6.1">Minor clarifications and editorial improvements.<a href="#appendix-G.3-1.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
