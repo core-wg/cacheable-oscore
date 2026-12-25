@@ -1,7 +1,7 @@
 ---
 v: 3
 
-title: "End-to-End Protected and Cacheable CoAP Responses using Group Object Security for Constrained RESTful Environments (Group OSCORE)"
+title: "End-to-End Protected and Cacheable CoAP Responses Using Group Object Security for Constrained RESTful Environments (Group OSCORE)"
 abbrev: "Group OSCORE Cacheable CoAP Responses"
 docname: draft-ietf-core-cacheable-oscore-latest
 ipr: trust200902
@@ -29,8 +29,6 @@ author:
   email: marco.tiloca@ri.se
 
 normative:
-  I-D.ietf-core-groupcomm-bis:
-  I-D.ietf-core-oscore-groupcomm:
   RFC7252:
   RFC7641:
   RFC7959:
@@ -42,19 +40,21 @@ normative:
   RFC9052:
   RFC9053:
   RFC9175:
-  IANA.COSE.Algorithms:
+  RFC10020:
+  RFC10021:
+  COSE.Algs:
     author:
       org: IANA
     date: false
     title: COSE Algorithms
     target: https://www.iana.org/assignments/cose/cose.xhtml#algorithms
-  IANA.CoAP.Option.Numbers:
+  CoAP.Option.Numbers:
     author:
       org: IANA
     date: false
     title: CoAP Option Numbers
     target: https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#option-numbers
-  IANA.OSCORE.Sec.Ctx.Parameters:
+  OSCORE.Sec.Ctx.Params:
     author:
       org: IANA
     date: false
@@ -64,13 +64,13 @@ normative:
 informative:
   RFC8323:
   RFC9200:
+  RFC9953:
   I-D.ietf-ace-key-groupcomm-oscore:
   I-D.amsuess-lwig-oscore:
   I-D.ietf-core-observe-multicast-notifications:
   I-D.ietf-core-multicast-notifications-proxy:
   I-D.ietf-core-responses:
   I-D.ietf-ace-oscore-gm-admin:
-  RFC9953:
   "SW-EPIV":
     author:
       -
@@ -135,7 +135,7 @@ The Constrained Application Protocol (CoAP) {{RFC7252}} supports intermediary pr
 
 Even in the presence of such intermediaries, exchanged CoAP messages can be protected end-to-end by using Object Security for Constrained RESTful Environments (OSCORE) {{RFC8613}}.
 
-In a group communication environment {{I-D.ietf-core-groupcomm-bis}}, CoAP exchanged messages can be protected end-to-end by using Group Object Security for Constrained RESTful Environments (Group OSCORE) {{I-D.ietf-core-oscore-groupcomm}}. When protected with the group mode of Group OSCORE (see {{Section 7 of I-D.ietf-core-oscore-groupcomm}}), requests and responses exchanged in the OSCORE group can be decrypted by any member of the group, i.e., not only by the intended recipient(s), thus achieving group-level data confidentiality.
+In a group communication environment {{RFC10020}}, exchanged CoAP messages can be protected end-to-end by using Group Object Security for Constrained RESTful Environments (Group OSCORE) {{RFC10021}}. When protected with the group mode of Group OSCORE (see {{Section 7 of RFC10021}}), requests and responses exchanged in the OSCORE group can be decrypted by any member of the group, i.e., not only by the intended recipient(s), thus achieving group-level data confidentiality.
 
 With any security mechanism for CoAP, the caching of responses at intermediaries presents operators with a trade-off between required trust and provided performance:
 
@@ -147,9 +147,9 @@ With any security mechanism for CoAP, the caching of responses at intermediaries
 
 By using Group OSCORE, this document provides a way out of the trade-off situation.
 
-In particular, this document enables effective cacheability of protected responses for proxies that are not members of the OSCORE group and that are unaware of OSCORE and Group OSCORE in general. To this end, it builds on the concept of "consensus request" initially considered in {{I-D.ietf-core-observe-multicast-notifications}}, and it defines "Deterministic Request" as a convenient incarnation of such concept.
+In particular, this document enables effective cacheability of protected responses for proxies that are not members of the OSCORE group and that are unaware of OSCORE and Group OSCORE in general. To this end, it builds on the concept of "consensus request" initially considered in {{I-D.ietf-core-observe-multicast-notifications}} and defines "Deterministic Request" as a convenient incarnation of that concept.
 
-All clients wishing to send a particular request with the GET method or FETCH method {{RFC8132}} are able to deterministically compute the same protected request, using a variation of the pairwise mode of Group OSCORE (see {{Section 8 of I-D.ietf-core-oscore-groupcomm}}). It follows that cache hits become possible at the proxy, which can thus serve clients in the group from its cache. Like in {{I-D.ietf-core-observe-multicast-notifications}}, this requires that clients and servers are already members of a suitable OSCORE group.
+All clients wishing to send a particular request with the GET method or the FETCH method {{RFC8132}} are able to deterministically compute the same protected request, using a variation of the pairwise mode of Group OSCORE (see {{Section 8 of RFC10021}}). It follows that cache hits become possible at the proxy, which can thus serve clients in the group from its cache. Like in {{I-D.ietf-core-observe-multicast-notifications}}, this requires that clients and servers are already members of a suitable OSCORE group.
 
 Cacheability of protected responses is useful also in applications where several clients wish to retrieve the same object from a single server.
 Some security properties of Group OSCORE are dispensed with, in order to gain other desirable properties.
@@ -179,14 +179,14 @@ When DNS messages are transported over CoAP {{RFC9953}}, it is recommended to us
 
 {::boilerplate bcp14-tagged}
 
-Readers are expected to be familiar with terms and concepts of CoAP {{RFC7252}} and its method FETCH {{RFC8132}}, group communication for CoAP {{I-D.ietf-core-groupcomm-bis}}, Concise Binary Object Representation (CBOR) {{RFC8949}}, CBOR Object Signing and Encryption (COSE) {{RFC9052}}{{RFC9053}}, OSCORE {{RFC8613}}, and Group OSCORE {{I-D.ietf-core-oscore-groupcomm}}.
+Readers are expected to be familiar with terms and concepts of CoAP {{RFC7252}} and its request method FETCH {{RFC8132}}, group communication for CoAP {{RFC10020}}, Concise Binary Object Representation (CBOR) {{RFC8949}}, CBOR Object Signing and Encryption (COSE) {{RFC9052}}{{RFC9053}}, OSCORE {{RFC8613}}, and Group OSCORE {{RFC10021}}.
 
 This document also introduces the following new terms.
 
 * Consensus Request: a CoAP request that multiple clients use to repeatedly access a particular resource.
   In this document, it exclusively refers to requests protected with Group OSCORE that target a resource hosted at one or more servers in an OSCORE group.
 
-   A Consensus Request has all the properties relevant to caching, but its transport dependent properties (e.g., Token or Message ID) are not defined. Thus, different requests on the wire can be said to "be the same Consensus Request" even if they have different Tokens or source addresses.
+   A Consensus Request has all the properties relevant to caching, but its transport-dependent properties (e.g., Token or Message ID) are not defined. Thus, different requests on the wire can be said to "be the same Consensus Request" even if they have different Tokens or source addresses.
 
    The Consensus Request is the reference for request-response binding.
    In general, a client processing a response to a Consensus Request did not generate (and thus sign) the Consensus Request.
@@ -195,17 +195,16 @@ This document also introduces the following new terms.
 
 * Deterministic Client: a fictitious member of an OSCORE group, having no Sender Sequence Number, no asymmetric key pair, and no Recipient Context.
 
-   The Group Manager responsible for the OSCORE group (see {{Section 12 of I-D.ietf-core-oscore-groupcomm}}) sets up the Deterministic Client and assigns it a unique Sender ID like for other group members. Furthermore, the Deterministic Client has only the minimum common set of privileges shared by all group members.
+   The Group Manager responsible for the OSCORE group (see {{Section 12 of RFC10021}}) sets up the Deterministic Client and assigns it a unique Sender ID like for other group members. Furthermore, the Deterministic Client has only the minimum common set of privileges shared by all group members.
 
 * Deterministic Request: a Consensus Request generated by the Deterministic Client. The use of Deterministic Requests is defined in {{sec-deterministic-requests}}.
 
 * Ticket Request: a Consensus Request generated by the server itself.
 
-  This term is not used in the remaining of the main document body, but it is useful in comparison with other applications of Consensus Requests
-  that are generated in a different way than as Deterministic Requests.
-  The prototypical Ticket Request is the Phantom Request defined in {{I-D.ietf-core-observe-multicast-notifications}}.
+  This term is not used in the remainder of the main document body, but it is useful in comparison with other applications of Consensus Requests
+  where those are generated in a different way than that used to generate Deterministic Requests.
 
-  In {{sec-ticket-requests}}, this term is used to bridge the gap with that document.
+  The prototypical Ticket Request is the Phantom Request defined in {{I-D.ietf-core-observe-multicast-notifications}}. In {{sec-ticket-requests}}, this term is used to bridge the gap with that document.
 
 # OSCORE Message Processing without Source Authentication {#oscore-nosourceauth}
 
@@ -214,8 +213,7 @@ In OSCORE {{RFC8613}}, a response is cryptographically bound to the correspondin
 Building on the same construct, Group OSCORE adds "request_kid_context" to that list.
 Hereafter, those items are referred to as "request_details".
 
-The security of such binding depends on the server obtaining source authentication for the request,
-and on that source matching the request_details.
+The security of such binding depends on the server verifying source authentication for the request and on that source matching the request_details.
 If this precondition is not fulfilled, a malicious group member could alter a request to the server (without altering the request_details above),
 and the client would still accept the response as if it were a response to its request.
 
@@ -229,7 +227,7 @@ This document does not give full guidance on how to restore request-response bin
 but it offers suggestions:
 
 * The response can contain the full request. An option that allows doing that is presented in {{I-D.ietf-core-responses}}.
-* The response can contain a cryptographic hash of the full request. This is used by the method specified in this document, as defined in {{ssec-request-hash-option}}.
+* The response can contain a cryptographic hash of the full request. This approach is used by the method specified in this document, as defined in {{ssec-request-hash-option}}.
 <!-- * The request_details above can be transported in a Class E option (encrypted and integrity protected) or a Class I option (unencrypted, but part of the AAD hence integrity protected).
   The latter has the advantage that the option can be removed in transit and reconstructed at the receiver. -->
 * The agreed-on request data can be placed in a different position in the AAD,
@@ -242,11 +240,11 @@ Additional care has to be taken in ensuring that request_details that are not ex
 Requests without source authentication have to be processed assuming only the minimal possible privilege of the requester, e.g., consistent with the privileges of the Deterministic Client considered in this document (see {{terminology}}).
 If a response to such a request is originated and it contains data more sensitive than that
 (which might be justified, if the response is protected for an authorized group member using the pairwise mode of Group OSCORE),
-special consideration for any side channels like response size or timing is required.
+special considerations are required for potential side channels such as response size or timing.
 
 # Deterministic Requests # {#sec-deterministic-requests}
 
-This section defines a method for clients starting from a same intended CoAP request to independently compose the same, corresponding Deterministic Request protected with Group OSCORE.
+This section defines a method for clients starting from the same intended CoAP request to independently compose the same corresponding Deterministic Request protected with Group OSCORE.
 
 ## Deterministic Unprotected Request {#sec-deterministic-requests-unprotected}
 
@@ -254,12 +252,12 @@ When clients compose their unprotected request,
 they can already minimize variability
 and thus maximize reproducibility.
 
-This document does not set out full guidelines for minimizing the variation,
-but considered starting points are:
+This document does not set out full guidelines for minimizing variability,
+but considered starting points are listed below:
 
-* Set the Inner CoAP Observe Option to 0 (register) {{RFC7641}}, even if no observation is intended (and hence no Outer Observe Option is set). Thus, both Observe and non-Observe requests can be aggregated into a single request, which is upstreamed as an observation at the latest when any Observe request reaches a caching proxy.
+* Set the Inner CoAP Observe Option to 0 (register) {{RFC7641}}, even if no observation is intended (and hence no Outer Observe Option is set). Thus, both observation and non-observation requests can be aggregated into a single request, which is upstreamed as pertaining to an observation at the latest when any observation request reaches a caching proxy.
 
-  In this case, following a Deterministic Request that includes only an Inner Observe Option, servers include an Inner Observe Option (but no Outer Observe Option) in a successful response sent as reply. Also, when receiving a response to such a Deterministic Request previously sent, clients silently ignore the Inner Observe Option in that response.
+  In this case, following a Deterministic Request that includes only an Inner Observe Option, servers include an Inner Observe Option (but no Outer Observe Option) in a successful response sent in reply. Also, when receiving a response to such a Deterministic Request previously sent, clients silently ignore the Inner Observe Option in that response.
 
 * Avoid setting the CoAP ETag Option in requests on a whim.
   Instead, clients should only set it when there was a recent response conveying that ETag value.
@@ -280,11 +278,10 @@ but considered starting points are:
 
   In particular, all Deterministic Requests of the same class (ideally, all requests to a particular server) can be padded to reach the same total length, which would need to be agreed on among all users of the same Group OSCORE Security Context.
 
-* Clients should not send a protected (inner) CoAP Echo Option {{RFC9175}} in Deterministic Requests.
+* Clients should not send a protected (Inner) CoAP Echo Option {{RFC9175}} in Deterministic Requests.
 
-  In combination with Deterministic Requests, this limits the use of the Echo Option to its inclusion as an unprotected (outer) Echo Option,
-  and thus to testing the reachability of the client.
-  However, this is not practically limiting, since the use as an Inner option would be to prove freshness,
+  In combination with Deterministic Requests, this limits the use of the Echo Option to its inclusion as an unprotected (Outer) Echo Option and thus to testing the reachability of the client.
+  However, this is not practically limiting, since the use as an Inner option would be motivated by the wish of the server to verify request freshness,
   which is something that Deterministic Requests simply cannot provide anyway.
 
 These guidelines only serve to ensure that cache entries are utilized. Failure to follow these guidelines has no more severe consequences than decreasing the utility and effectiveness of a cache.
@@ -296,9 +293,9 @@ The hard part is determining a consensus pair (key, nonce) to be used with the A
 Diversity can conceptually be enforced by applying a cryptographic hash function to the complete input of the encryption operation over the plain CoAP request (i.e., the AAD and the plaintext of the COSE object), and then using the result as source of uniqueness.
 Any non-malleable cryptographically secure hash of sufficient length to make collisions sufficiently unlikely is suitable for this purpose.
 
-A tempting possibility is to use a fixed (group) key, and use the hash as a deterministic AEAD nonce for each Deterministic Request through the Partial IV component (see {{Section 5.2 of RFC8613}}). However, the 40 bits available for the Partial IV are by far insufficient to ensure that the deterministic nonce is not reused across different Deterministic Requests. Even if the full deterministic AEAD nonce could be set, the sizes used by common algorithms would still be too small.
+A tempting possibility is to use a fixed (group) key, together with the hash as a deterministic AEAD nonce for each Deterministic Request through the Partial IV component (see {{Section 5.2 of RFC8613}}). However, the 40 bits available for the Partial IV are by far insufficient to ensure that the deterministic nonce is not reused across different Deterministic Requests. Even if the full deterministic AEAD nonce could be set, the sizes used by common algorithms would still be too small.
 
-Consequently, the method defined in this document takes the opposite approach, by considering a fixed deterministic AEAD nonce, while deriving a different deterministic encryption key for each Deterministic Request. That is, the hash computed over the plain CoAP request is taken as input to the key derivation. As an advantage, this approach does not require to transport the computed hash in the CoAP OSCORE Option.
+Consequently, the method defined in this document takes the opposite approach, by considering a fixed deterministic AEAD nonce and deriving a different deterministic encryption key for each Deterministic Request. That is, the hash computed over the plain CoAP request is taken as input to the key derivation. As an advantage, this approach does not require to transport the computed hash in the CoAP OSCORE Option.
 
 ## The Request-Hash Option ## {#ssec-request-hash-option}
 
@@ -340,7 +337,7 @@ The Request-Hash Option is identical in all its properties to the Request-Tag Op
 
   When replying to a request that includes a Request-Hash Option, the proxy MAY add a Request-Hash Option to the response if the option is not already present in the response, or remove the Request-Hash Option from the response if the option is already present in the response. In either case, the Request-Hash Option in the response MUST have the same value that the Request-Hash Option has in the corresponding request.
 
-* When used with a Deterministic Request, the Request-Hash Option is created at message protection time by the sender endpoint, and it is used before message decryption and verification by the recipient endpoint. Therefore, in this use case, this option is treated as Class U for OSCORE {{RFC8613}} in requests. In the same application, for responses, this option is treated as Class I and is often elided from sending, in which case it is reconstructed at the recipient endpoint. Other uses of the Request-Hash Option can treat it according to different classes for the OSCORE processing.
+* When used with a Deterministic Request, the Request-Hash Option is created at message protection time by the sender endpoint, and it is used before message decryption and verification by the recipient endpoint. Therefore, in this use case, this option is treated as a Class U option for OSCORE {{RFC8613}} when included in a request. In the same application, this option is treated as a Class I option for OSCORE when included in a response and is often elided when sending the response, in which case the option is reconstructed at the recipient endpoint. Other uses of the Request-Hash Option can treat it according to different classes for the OSCORE processing.
 
 The Request-Hash Option achieves the request-response binding described in {{oscore-nosourceauth}}.
 
@@ -354,7 +351,7 @@ The use of Deterministic Requests in an OSCORE group requires that the intereste
 
 * The Sender ID of the Deterministic Client, to be used as 'kid' parameter for the Deterministic Requests. This allows all group members to compute the Sender Key of the Deterministic Client.
 
-  The Sender ID of the Deterministic Client is immutable throughout the lifetime of the OSCORE group. That is, it is not relinquished and it does not change upon changes of the group keying material following a group rekeying performed by the Group Manager (see {{Section 12.2 of I-D.ietf-core-oscore-groupcomm}}).
+  The Sender ID of the Deterministic Client is immutable throughout the lifetime of the OSCORE group. That is, it is not relinquished and it does not change upon changes of the group keying material following a group rekeying performed by the Group Manager (see {{Section 12.2 of RFC10021}}).
 
 * The hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request.
 
@@ -365,7 +362,7 @@ With reference to the same realization of Group Manager, no such extension is ne
 
 ### Client Composition of Deterministic Requests {#sssec-use-deterministic-requests-client-req}
 
-In order to compose a Deterministic Request, the client protects the plain CoAP request using the pairwise mode of Group OSCORE (see {{Section 8 of I-D.ietf-core-oscore-groupcomm}}), with the following alterations.
+In order to compose a Deterministic Request, the client protects the plain CoAP request using the pairwise mode of Group OSCORE (see {{Section 8 of RFC10021}}), with the following alterations.
 
 1. When preparing the OSCORE Option, the external_aad, and the AEAD nonce:
 
@@ -379,7 +376,7 @@ In order to compose a Deterministic Request, the client protects the plain CoAP 
 
    Note that the payload of the plain CoAP request (if any) is not self-delimiting, and thus hash functions are limited to non-malleable ones.
 
-3. The client derives the deterministic Pairwise Sender Key K as defined in {{Section 2.5.1 of I-D.ietf-core-oscore-groupcomm}}, with the following differences:
+3. The client derives the deterministic Pairwise Sender Key K as defined in {{Section 2.5.1 of RFC10021}}, with the following differences:
 
    * The Sender Key of the Deterministic Client is used as the first argument of the HMAC-based Key Derivation Function (HKDF).
 
@@ -393,9 +390,9 @@ In order to compose a Deterministic Request, the client protects the plain CoAP 
 
 5. The client MAY include an Inner Observe Option set to 0 (register) to be protected with Group OSCORE, even if no observation is intended {{RFC7641}} (see {{sec-deterministic-requests-unprotected}}).
 
-6. The client protects the request using the pairwise mode of Group OSCORE as defined in {{Section 8.3 of I-D.ietf-core-oscore-groupcomm}}, using the AEAD nonce from Step 1, the deterministic Pairwise Sender Key K from Step 3 as the AEAD encryption key, and the finalized AAD.
+6. The client protects the request using the pairwise mode of Group OSCORE as defined in {{Section 8.3 of RFC10021}}, using the AEAD nonce from Step 1, the deterministic Pairwise Sender Key K from Step 3 as the AEAD encryption key, and the finalized AAD.
 
-7. The client MUST NOT include an unprotected (outer) Observe Option if no observation is intended, even in the case that an Inner Observe Option was included at Step 5.
+7. The client MUST NOT include an unprotected (Outer) Observe Option if no observation is intended, even in the case that an Inner Observe Option was included at Step 5.
 
 8. The client MUST set 0.05 (FETCH) {{RFC8132}} as the Outer Code of the protected request to make it usable for a proxy's cache, even if no observation is intended.
 
@@ -403,7 +400,7 @@ The result is the Deterministic Request to be sent.
 
 Since the encryption key K is derived using material from the whole plain CoAP request, this (key, nonce) pair is only used for this very message, which is deterministically encrypted unless there is a hash collision between two Deterministic Requests.
 
-The deterministic encryption requires that the AEAD algorithm used is deterministic in itself. This is the case for all the AEAD algorithms currently registered with COSE in the "COSE Algorithms" registry {{IANA.COSE.Algorithms}}. For future algorithms, a flag in the that registry is to be added.
+The deterministic encryption requires that the AEAD algorithm used is deterministic in itself. This is the case for all the AEAD algorithms currently registered for COSE in the "COSE Algorithms" registry {{COSE.Algs}}. For future algorithms, a flag is to be added in the entries of that registry.
 
 Note that, while the process defined above is based on the pairwise mode of Group OSCORE, no information about the server takes part in the key derivation or is included in the AAD. This is intentional, since it allows sending a Deterministic Request to multiple servers at once (see {{det-req-one-to-many}}). On the other hand, it requires later checks at the client when verifying a response to a Deterministic Request (see {{ssec-use-deterministic-requests-response}}).
 
@@ -411,13 +408,13 @@ Note that, while the process defined above is based on the pairwise mode of Grou
 
 Upon receiving a Deterministic Request, a server performs the following actions.
 
-A server that does not support Deterministic Requests would not be able to derive the necessary Recipient Context at Step 4 below, and thus will fail decrypting and verifying the request.
+A server that does not support Deterministic Requests would not be able to derive the necessary Recipient Context at Step 4 below, and thus it will fail decrypting and verifying the request.
 
 1. If not already available, the server retrieves the information about the Deterministic Client from the Group Manager and derives the Sender Key of the Deterministic Client.
 
 2. The server recognizes the request to be a Deterministic Request, due to the presence of the Request-Hash Option and to the 'kid' parameter of the OSCORE Option that is set to the Sender ID of the Deterministic Client.
 
-   If the 'kid' parameter of the OSCORE Option specifies a different Sender ID than the one of the Deterministic Client, the server MUST NOT take the following steps and instead processes the request as per {{Section 8.4 of I-D.ietf-core-oscore-groupcomm}}.
+   If the 'kid' parameter of the OSCORE Option specifies a different Sender ID than the one of the Deterministic Client, the server MUST NOT take the following steps and instead processes the request as per {{Section 8.4 of RFC10021}}.
 
 3. The server retrieves the hash H from the Request-Hash Option.
 
@@ -425,21 +422,21 @@ A server that does not support Deterministic Requests would not be able to deriv
 
    * The Recipient ID is the Sender ID of the Deterministic Client.
 
-   * The deterministic Pairwise Recipient Key K is derived as defined in {{Section 2.5.1 of I-D.ietf-core-oscore-groupcomm}}, with the following differences:
+   * The deterministic Pairwise Recipient Key K is derived as defined in {{Section 2.5.1 of RFC10021}}, with the following differences:
 
-     - The Recipient Key associated with the Deterministic Client (i.e., the Sender Key of the Deterministic Client) is used as the first argument of the HMAC-based Key Derivation Function (HKDF).
+     - The Recipient Key associated with the Deterministic Client (i.e., the Sender Key of the Deterministic Client) is used as the first argument of the HKDF.
 
-     - The hash H retrieved at Step 3 is used as the second argument IKM-Recipient of the HKDF, i.e., as a pseudo Input Keying Material (IKM).
+     - The hash H retrieved at Step 3 is used as the second argument IKM-Recipient of the HKDF, i.e., as a pseudo IKM.
 
        Note that an actual IKM-Recipient cannot be obtained, since there is no authentication credential (and public key included therein) associated with the Deterministic Client to be used as Recipient Authentication Credential and for computing an actual shared secret.
 
      - The Recipient ID is used as the value for the 'id' element of the 'info' parameter that is used as the third argument of the HKDF.
 
-   Note that the server might already be storing a Recipient Context associated with the Deterministic Client, e.g., if that was established upon receiving a previous Deterministic Request in the OSCORE group, or already upon joining the OSCORE group.
+   Note that the server might already be storing a Recipient Context associated with the Deterministic Client, e.g., if that was established upon receiving a previous Deterministic Request in the OSCORE group.
 
    In such a case, the present step consists only in the (re-)derivation of the deterministic Pairwise Recipient Key K within the considered Recipient Context, to be used for decrypting and verifying the present Deterministic Request.
 
-5. The server decrypts and verifies the Deterministic Request using the pairwise mode of Group OSCORE as defined in {{Section 8.4 of I-D.ietf-core-oscore-groupcomm}} and the Recipient Context from Step 4, with the following differences:
+5. The server decrypts and verifies the Deterministic Request using the pairwise mode of Group OSCORE as defined in {{Section 8.4 of RFC10021}} and the Recipient Context from Step 4, with the following differences:
 
    * When preparing the external_aad, the element 'sender_cred' in the aad_array takes the empty CBOR byte string (0x40).
 
@@ -449,7 +446,7 @@ If the verification is successful, the server MUST also perform the following ac
 
 * Starting from the recovered plain CoAP request, the server MUST recompute the same hash that the client computed at Step 2 of {{sssec-use-deterministic-requests-client-req}}, according to the same process.
 
-   If the recomputed hash value differs from the value retrieved from the Request-Hash Option at Step 3 of the present {{sssec-use-deterministic-requests-server-req}}, the server MUST treat the request as invalid and MAY reply with an unprotected 4.00 (Bad Request) error response. The server MAY set an Outer Max-Age Option with value zero. The diagnostic payload MAY contain the string "Decryption failed".
+   If the recomputed hash value differs from the value retrieved from the Request-Hash Option at Step 3 of the present {{sssec-use-deterministic-requests-server-req}}, the server MUST treat the request as invalid and MAY reply with an unprotected 4.00 (Bad Request) error response. In the error response, the server MAY set an Outer Max-Age Option with value zero and the diagnostic payload MAY contain the string "Decryption failed".
 
    This prevents an attacker that guessed a valid authentication tag for a given Request-Hash value to poison caches with incorrect responses.
 
@@ -461,9 +458,9 @@ If the verification is successful, the server MUST also perform the following ac
 
 ### Response to a Deterministic Request {#ssec-use-deterministic-requests-response}
 
-When preparing a response to a Deterministic Request, the server treats the Request-Hash Option as a Class I option. The value of the Request-Hash Option MUST be equal to the value of the Request-Hash Option that was specified in the corresponding Deterministic Request. Since the client is aware of the Request-Hash value to expect in the response, the server usually elides the Request-Hash Option from the actually transmitted response.
+When preparing a response to a Deterministic Request, the server treats the Request-Hash Option as a Class I option for OSCORE. The value of the Request-Hash Option MUST be equal to the value of the Request-Hash Option that was specified in the corresponding Deterministic Request. Since the client is aware of the Request-Hash value to expect in the response, the server usually elides the Request-Hash Option from the actually transmitted response.
 
-Treating the Request-Hash Option as a Class I option creates the request-response binding, thus ensuring that no mismatched responses can be successfully unprotected and verified by the client (see {{oscore-nosourceauth}}).
+Treating the Request-Hash Option as a Class I option for OSCORE creates the request-response binding, thus ensuring that no mismatched responses can be successfully decrypted and verified by the client (see {{oscore-nosourceauth}}).
 
 The client MUST reject a response to a Deterministic Request, if the value of the Request-Hash Option included in the response is not equal to the value that was specified in the Request-Hash Option of that Deterministic Request.
 
@@ -479,13 +476,13 @@ In order to compose a response to a Deterministic Request, the server performs t
 
 3. If the Deterministic Request included an Inner Observe Option but not an Outer Observe Option and the resource is observable {{RFC7641}}, the server MUST include an Inner Observe Option in the response.
 
-4. The server MUST protect the response using the group mode of Group OSCORE, as defined in {{Section 7.3 of I-D.ietf-core-oscore-groupcomm}}. This is required to ensure that the client can verify the source authentication of the response, since the "pairwise" key used for producing the Deterministic Request is actually shared among all the group members.
+4. The server MUST protect the response using the group mode of Group OSCORE, as defined in {{Section 7.3 of RFC10021}}. This is required to ensure that the client can verify the source authentication of the response, since the "pairwise" key used for producing the Deterministic Request is actually shared among all the group members.
 
-   Note that the Request-Hash Option is treated as Class I here.
+   Note that here the Request-Hash Option is treated as a Class I option for OSCORE.
 
-5. The server MUST include its Sender Sequence Number as Partial IV in the response and use it to build the nonce to protect the response. This is required since the server does not perform replay protection on the Deterministic Request (see {{ssec-use-deterministic-requests-response}}).
+5. The server MUST include its Sender Sequence Number as the Partial IV in the OSCORE Option of the response and use it to build the nonce to protect the response. This is required since the server does not perform replay protection on the Deterministic Request (see {{sssec-use-deterministic-requests-server-req}}).
 
-6. The server MUST use 2.05 (Content) as Outer Code of the response even though the response is not necessarily an Observe notification {{RFC7641}}, in order to make the response cacheable.
+6. The server MUST use 2.05 (Content) as the Outer Code of the response even though the response is not necessarily an Observe notification {{RFC7641}}, in order to make the response cacheable.
 
 7. The server SHOULD remove the Request-Hash Option from the response before sending the response to the client, as per the general option mechanism defined in {{ssec-request-hash-option}}.
 
@@ -501,29 +498,29 @@ Upon receiving the response, the client performs the following actions.
 
    Otherwise, the client MUST reject the response if the Option Value of the Request-Hash Option is different from the Option Value of the Request-Hash Option that was included in the Deterministic Request.
 
-3. The client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' either retrieved from the OSCORE Option of the response if present therein, or otherwise of the server to which the Deterministic Request was sent to. Then, the client decrypts and verifies the response using the group mode of Group OSCORE, as defined in {{Section 7.4 of I-D.ietf-core-oscore-groupcomm}}. When verifying the response, the Request-Hash Option is treated as a Class I option.
+3. The client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' either retrieved from the OSCORE Option of the response if present therein, or otherwise of the server to which the Deterministic Request was sent to. Then, the client decrypts and verifies the response using the group mode of Group OSCORE, as defined in {{Section 7.4 of RFC10021}}. When verifying the response, the Request-Hash Option is treated as a Class I option for OSCORE.
 
 4. If the Deterministic Request included an Inner Observe Option but not an Outer Observe option (see {{sec-deterministic-requests-unprotected}}), the client MUST silently ignore the Inner Observe Option in the response, which MUST NOT result in stopping the processing of the response.
 
-   Note that this deviates from {{Section 4.1.3.5.2 of RFC8613}}, but it is limited to a very specific situation, where the client and server both know exactly what happens. This does not affect the use of Group OSCORE in other situations.
+   Note that this deviates from {{Section 4.1.3.5.2 of RFC8613}} but it is limited to a very specific situation, where both the client and the server know exactly what happens. This does not affect the use of Group OSCORE in other situations.
 
 ### Deterministic Requests to Multiple Servers ### {#det-req-one-to-many}
 
-A Deterministic Request can be sent to a CoAP group, e.g., over UDP and IP multicast {{I-D.ietf-core-groupcomm-bis}}, thus targeting multiple servers at once.
+A Deterministic Request can be sent to a CoAP group, e.g., over UDP and IP multicast {{RFC10020}}, thus targeting multiple servers at once.
 
 To simplify key derivation, such a Deterministic Request is still created in the same way as a one-to-one request and still protected with the pairwise mode of Group OSCORE, as defined in {{sssec-use-deterministic-requests-client-req}}.
 
-Note that this deviates from the recommendation in {{Section 7 of I-D.ietf-core-oscore-groupcomm}}, since the Deterministic Request in this case is indeed intended to multiple recipients, but yet it is protected with the pairwise mode. However, this is limited to a very specific situation, where the client and servers both know exactly what happens. This does not affect the use of Group OSCORE in other situations.
+Note that this deviates from the recommendation in {{Section 7 of RFC10021}}, since the Deterministic Request in this case is indeed intended to multiple recipients, but yet it is protected with the pairwise mode. However, this is limited to a very specific situation, where both the client and the servers know exactly what happens. This does not affect the use of Group OSCORE in other situations.
 
-When a server receives a request from the Deterministic Client as addressed to a CoAP group, the server proceeds as defined in {{sssec-use-deterministic-requests-server-req}}, with the difference that it MUST include its own Sender ID in the response, as the 'kid' parameter of the OSCORE Option.
+When a server receives a request from the Deterministic Client as addressed to a CoAP group, the server proceeds as defined in {{sssec-use-deterministic-requests-server-req}}, with the difference that it MUST include its own Sender ID as the 'kid' in the OSCORE Option of the response.
 
 Although it is normally optional for the server to include its Sender ID when replying to a request that is protected with the pairwise mode, it is required in this case for allowing the client to retrieve the Recipient Context associated with the server originating the response.
 
-If a server is a member of a CoAP group, and it fails to successfully decrypt and verify an incoming Deterministic Request, then it is RECOMMENDED for that server to not reply with an error response, in the case that the server verifies that the Deterministic Request was sent to the CoAP group (e.g., to the associated IP multicast address) or in the case that the server is not able to verify that altogether.
+If a server is a member of a CoAP group and fails to successfully decrypt and verify an incoming Deterministic Request, it is RECOMMENDED for that server to not reply with an error response, in the case that the server verifies that the Deterministic Request was sent to the CoAP group (e.g., to the associated IP multicast address) or in the case that the server is not able to verify that altogether.
 
 When the client receives a response to a Deterministic Request that it sent to a CoAP group, the client performs the same actions defined in {{ssec-use-deterministic-requests-response}}, with the following differences:
 
-* At Step 1, if the response does not include a 'kid' in the OSCORE Option, the client MUST reject the response. Otherwise, no verification of the 'kid' is performed.
+* At Step 1, if the OSCORE Option in the response does not include a 'kid', the client MUST reject the response. Otherwise, no verification of the 'kid' is performed.
 
 * At Step 3, the client retrieves the Recipient Context to use for decrypting and verifying the response, based on the 'kid' retrieved from the OSCORE Option of the response.
 
@@ -533,9 +530,9 @@ This section extends the joining process defined in {{I-D.ietf-ace-key-groupcomm
 
 With reference to the 'key' parameter included in the Join Response defined in {{Section 6.3 of I-D.ietf-ace-key-groupcomm-oscore}}, the Group_OSCORE_Input_Material object specified as its value contains also the two additional parameters 'det_senderId' and 'det_hash_alg'. These are registered in {{ssec-iana-security-context-parameter-registry}} of this document and are defined as follows:
 
-* The 'det_senderId' parameter, if present, has as value the OSCORE Sender ID assigned to the Deterministic Client by the Group Manager. This parameter MUST be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter MUST NOT be present.
+* The 'det_senderId' parameter has as its value the OSCORE Sender ID assigned to the Deterministic Client by the Group Manager. This parameter MUST be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter MUST NOT be present.
 
-* The 'det_hash_alg' parameter, if present, has as value the hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request. This parameter takes values from the "Value" column of the "COSE Algorithms" Registry {{IANA.COSE.Algorithms}}. This parameter MUST be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter MUST NOT be present.
+* The 'det_hash_alg' parameter, specifying the hash algorithm to use for computing the hash of a plain CoAP request, when producing the associated Deterministic Request. This parameter takes values from the "Value" column of the "COSE Algorithms" Registry {{COSE.Algs}}. This parameter MUST be present if the OSCORE group uses Deterministic Requests as defined in this document. Otherwise, this parameter MUST NOT be present.
 
 The same extension above applies also to the 'key' parameter included in a Key Distribution Response (see {{Sections 9.1.1 and 9.1.2 of I-D.ietf-ace-key-groupcomm-oscore}}).
 
@@ -594,9 +591,9 @@ Note to RFC Editor: when deleting this section, please also delete RFC 7942 from
 
 # Security Considerations # {#sec-security-considerations}
 
-The same security considerations from {{RFC7252}}, {{I-D.ietf-core-groupcomm-bis}}, {{RFC8613}}, and {{I-D.ietf-core-oscore-groupcomm}} hold for this document.
+The same security considerations from {{RFC7252}}, {{RFC10020}}, {{RFC8613}}, and {{RFC10021}} apply for this document.
 
-The following elaborates on how, compared to {{I-D.ietf-core-oscore-groupcomm}}, Deterministic Requests dispense with some of the Group OSCORE security properties, by just so much as to make caching possible.
+The following elaborates on how, compared to {{RFC10021}}, Deterministic Requests dispense with some of the Group OSCORE security properties, by just so much as to make caching possible.
 
 * A Deterministic Request is intrinsically designed to be replayed, as intended to be identically sent multiple times by multiple clients to the same server(s).
 
@@ -612,11 +609,11 @@ The following elaborates on how, compared to {{I-D.ietf-core-oscore-groupcomm}},
 
 * Receiving a response to a Deterministic Request does not mean that the response was generated after the Deterministic Request was sent.
 
-  However, a valid response to a Deterministic Request still contains two freshness statements:
+  However, a valid response to a Deterministic Request still results in two freshness statements:
 
-  * It is more recent than any other response from the same group member that conveys a smaller sequence number as Partial IV.
+  * The valid response is more recent than any other response from the same group member that is protected with the same Sender Key and conveys a smaller Sender Sequence Number as Partial IV.
 
-  * It is more recent than the original creation of the deterministic keying material in the Group OSCORE Security Context.
+  * The valid response is more recent than the original creation of the Deterministic Client's Sender Key that was used when composing the Deterministic Request to which the valid response replies.
 
 * Source authentication of Deterministic Requests is lost.
 
@@ -626,21 +623,21 @@ The following elaborates on how, compared to {{I-D.ietf-core-oscore-groupcomm}},
 
 * The privacy of Deterministic Requests is limited.
 
-  An intermediary can determine that two Deterministic Requests from different clients are identical, and thus associate the different responses generated for them.
+  An intermediary can determine that two Deterministic Requests from different clients are identical, and thus associate the different responses generated for those clients.
 
-  If a server produces responses in reply to a Deterministic Request and those responses vary in size, the server can use the Padding Option defined in {{sec-padding}} in order to hide when the response is changing.
+  If a server produces responses in reply to a Deterministic Request and those responses vary in size, the server can use the CoAP Padding Option defined in {{sec-padding}} to hide when the response is changing.
 
 \[ Editor's note: more on the verification of the Deterministic Request \]
 
 # IANA Considerations # {#iana}
 
-Note to RFC Editor: Please replace "{{&SELF}}" with the RFC number of this document and delete this paragraph.
-
 This document has the following actions for IANA.
+
+Note to RFC Editor: Please replace "{{&SELF}}" with the RFC number of this document and delete this paragraph.
 
 ## CoAP Option Numbers Registry ## {#iana-coap-options}
 
-IANA is asked to add the following entries in the "CoAP Option Numbers" registry {{IANA.CoAP.Option.Numbers}} within the "Constrained RESTful Environments (CoRE) Parameters" registry group.
+IANA is asked to add the following entries in the "CoAP Option Numbers" registry {{CoAP.Option.Numbers}} within the "Constrained RESTful Environments (CoRE) Parameters" registry group.
 
 | Number   | Name         | Reference |
 | TBD548   | Request-Hash | {{&SELF}} |
@@ -648,8 +645,6 @@ IANA is asked to add the following entries in the "CoAP Option Numbers" registry
 {: #iana-coap-option-numbers-table title="Registrations in the CoAP Option Numbers Registry" align="center"}
 
 Note to RFC Editor: Please remove the text following this note and within the present {{iana-coap-options}}. Then, please delete this note.
-
-\[
 
 For the Request-Hash Option, the number suggested to IANA is 548.
 
@@ -659,11 +654,9 @@ Applications that make use of the "Experimental use" range and want to preserve 
 
 Note that unless other high options are used, this means that padding a message adds an overhead of at least 3 bytes, i.e., 1 byte for the Option Delta/Length and two more bytes for the extended Option Delta (see {{Section 3.1 of RFC7252}}). This is considered acceptable overhead, given that the application has already chosen to prefer the privacy gains of padding over wire transfer length.
 
-\]
-
 ## OSCORE Security Context Parameters Registry {#ssec-iana-security-context-parameter-registry}
 
-IANA is asked to add the following entries in the "OSCORE Security Context Parameters" registry {{IANA.OSCORE.Sec.Ctx.Parameters}} within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.
+IANA is asked to add the following entries in the "OSCORE Security Context Parameters" registry {{OSCORE.Sec.Ctx.Params}} within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.
 
 *  Name: det_senderId
 *  CBOR Label: 14 (suggested)
@@ -677,7 +670,7 @@ IANA is asked to add the following entries in the "OSCORE Security Context Param
 *  Name: det_hash_alg
 *  CBOR Label: 15 (suggested)
 *  CBOR Type: text string / integer
-*  Registry: {{IANA.COSE.Algorithms}} Values (Hash)
+*  Registry: {{COSE.Algs}} Values (Hash)
 *  Description: Hash algorithm to use in an OSCORE group when producing a Deterministic Request
 *  Reference: {{&SELF}}
 
@@ -699,11 +692,11 @@ The option is called Padding and its properties are summarized in {{padding-tabl
 | TBD64988 |   |   | x | x | Padding | opaque | any    | (none)  |
 {: #padding-table title="The Padding Option (C=Critical, U=Unsafe, N=NoCacheKey, R=Repeatable)" align="center"}
 
-The Padding Option is treated as Class E for OSCORE {{RFC8613}}, which makes it indistinguishable from other Class E options or from the message payload to third parties.
+The Padding Option is treated as a Class E option for OSCORE {{RFC8613}}, which makes it indistinguishable from other Class E options or from the message payload to third parties.
 
 ## Using and Processing the Padding Option
 
-A server that produces different responses of different length for a given class of requests might wish to produce responses of consistent length, typically to hide the variation from anyone but the intended recipient. In such a case, the server can pick a length that all possible responses can be padded to, and set the Padding Option with a suitable all-zero Option Value in all responses to that class of requests.
+A server that produces different responses of different length for a given class of requests might wish to produce responses of consistent length, typically to hide length variations from anyone but the intended recipient. In such a case, the server can pick a length that all possible responses can be padded to, and then set the Padding Option to a suitable all-zero Option Value in all responses to that class of requests.
 
 Likewise, a client can decide on a class of requests that it pads to reach a consistent length. This has considerably less efficacy and applicability when applied to Deterministic Requests. That is: an external observer can group together different requests even if they are of the same length; and padding would hinder convergence on a single Consensus Request, thus requiring all users of the same Group OSCORE Security Context to agree in advance on the same total length for the requests.
 
@@ -738,13 +731,13 @@ When multiple proxies are in use, or the response has expired from the proxy's c
 
 # Application for More Efficient End-to-End Protected Multicast Notifications {#det-requests-for-notif}
 
-The specification {{I-D.ietf-core-observe-multicast-notifications}} defines how a CoAP server can serve all clients observing a same resource at once, by sending notifications over multicast. As described in {{I-D.ietf-core-multicast-notifications-proxy}}, the approach supports the possible presence of intermediaries such as proxies, also if Group OSCORE is used to protect notifications end-to-end.
+The specification {{I-D.ietf-core-observe-multicast-notifications}} defines how a CoAP server can serve all clients observing the same resource at once, by sending notifications over multicast. As described in {{I-D.ietf-core-multicast-notifications-proxy}}, the approach supports the possible presence of intermediaries such as proxies, also if Group OSCORE is used to protect notifications end-to-end.
 
-However, comparing the "Example with a Proxy" in {{Section 6 of I-D.ietf-core-multicast-notifications-proxy}} and the "Example with a Proxy and with Group OSCORE" in {{Section 7 of I-D.ietf-core-multicast-notifications-proxy}} shows that, when using Group OSCORE, more requests need to reach the server. This is because every client originally protects its Observation request individually, and thus it needs a custom response served to obtain the Phantom Request as a Ticket Request.
+However, comparing the "Example with a Proxy" in {{Section 6 of I-D.ietf-core-multicast-notifications-proxy}} and the "Example with a Proxy and with Group OSCORE" in {{Section 7 of I-D.ietf-core-multicast-notifications-proxy}} shows that, when using Group OSCORE, more requests need to reach the server. This is because every client originally protects its observation request individually, hence it needs a custom response served to obtain the Phantom Request as a Ticket Request.
 
-If the clients send their requests as the same Deterministic Request, then the server can use these requests as Ticket Requests as well. Thus, there is no need for the server to provide a same Phantom Request to each client.
+If the clients send their requests as the same Deterministic Request, then the server can use these requests as Ticket Requests as well. Thus, there is no need for the server to provide the same Phantom Request to each client.
 
-Instead, the server can send a single, unprotected Informative Response - very much like in the example without Group OSCORE - hence setting the proxy up and optionally providing also the latest notification along the way. The proxy can thus be configured by the server following the first request from the clients, after which it has an active observation and a fresh cache entry in time for the second client to arrive. This is shown by the "Example with a Proxy and with Deterministic Requests" in {{Section 8 of I-D.ietf-core-multicast-notifications-proxy}}.
+Instead, the server can send a single, unprotected Informative Response - very much like in the example without Group OSCORE - hence setting the proxy up and optionally providing also the latest notification along the way. The proxy can thus be configured by the server following the first request from a client, after which the proxy has an active observation and a fresh cache entry in time for when the second client arrives. This is shown by the "Example with a Proxy and with Deterministic Requests" in {{Section 8 of I-D.ietf-core-multicast-notifications-proxy}}.
 
 # Open Questions
 
@@ -786,11 +779,11 @@ MT: This second bullet point seems something that can already be said in the Sec
 
 This appendix includes test vectors for an example where the method defined in this document is used.
 
-In the following, a CoAP Client C and a CoAP Server S are member of the same OSCORE group, and they exchange Deterministic Requests and corresponding responses.
+In the following, a CoAP client C and a CoAP server S are members of the same OSCORE group, within which they exchange Deterministic Requests and corresponding responses.
 
 Note that, while they are consistent with the presented example, the values of the Token and Message ID in the CoAP messages are only indicative, as they are subject to change throughout different message exchanges.
 
-The considered authentication credentials of the CoAP Server S and of the Group Manager are CWT Claims Sets (CCSs) {{RFC8392}}. Both authentication credentials as well as the aad_array used through the Group OSCORE processing are also expressed in CBOR extended diagnostic notation as defined in {{Section 8 of RFC8949}} and {{Section G of RFC8610}}.
+The considered authentication credentials of the CoAP server S and of the Group Manager are CWT Claims Sets (CCSs) {{RFC8392}}. Both authentication credentials as well as the aad_array used through the Group OSCORE processing are also expressed in CBOR extended diagnostic notation as defined in {{Section 8 of RFC8949}} and {{Section G of RFC8610}} ("diagnostic notation").
 
 ## Setup
 
@@ -804,7 +797,7 @@ The Group OSCORE Security Context specifies the following parameters.
 
 * Signature Algorithm: EdDSA (used with curve Ed25519) (-8, 6)
 
-* Pairwise Key Agreement Algorithm: ECDH-SS-HKDF-256 (used with curve X25519) (-27, 4)
+* Pairwise Key Agreement Algorithm: ECDH-SS + HKDF-256 (used with curve X25519) (-27, 4)
 
 * Hash algorithm for Deterministic Requests: SHA-256 (-16)
 
@@ -838,7 +831,7 @@ The Group OSCORE Security Context specifies the following parameters.
    0x52
 ~~~~~~~~~~~
 
-* Server's authentication credential as CCS (CBOR diagnostic notation):
+* Server's authentication credential as a CCS (CBOR diagnostic notation):
 
 ~~~~~~~~~~~ cbor-diag
    { 1: "coaps://server.example.com",
@@ -857,7 +850,7 @@ The Group OSCORE Security Context specifies the following parameters.
    }
 ~~~~~~~~~~~
 
-* Server's authentication credential as CCS (serialization) (118 bytes):
+* Server's authentication credential as a CCS (serialization) (118 bytes):
 
 ~~~~~~~~~~~
    0xa501781a636f6170733a2f2f7365727665722e6578616d706c652e636f6d
@@ -873,7 +866,7 @@ The Group OSCORE Security Context specifies the following parameters.
      f62880ed497e27bdfd4685fa1a304f26
 ~~~~~~~~~~~
 
-* Group Manager's authentication credential as CCS (CBOR diagnostic notation):
+* Group Manager's authentication credential as a CCS (CBOR diagnostic notation):
 
 ~~~~~~~~~~~ cbor-diag
    { 1: "coaps://mysite.example.com",
@@ -892,7 +885,7 @@ The Group OSCORE Security Context specifies the following parameters.
    }
 ~~~~~~~~~~~
 
-* Group Manager's authentication credential as CCS (serialization) (124 bytes):
+* Group Manager's authentication credential as a CCS (serialization) (124 bytes):
 
 ~~~~~~~~~~~
    0xa501781a636f6170733a2f2f6d79736974652e6578616d706c652e636f6d
@@ -1046,7 +1039,7 @@ From the previous parameter, the following is derived:
    0x65bcd5d5edf413497bfdeec8975e2acafa702b45
 ~~~~~~~~~~~
 
-From there, the protected CoAP request as Deterministic Request (76 bytes):
+From there, the protected CoAP request as a Deterministic Request (76 bytes):
 
 ~~~~~~~~~~~
 0x48059483f0aeef1c796812a096190002dd11dced010e13404b3a7c9f8c878a
@@ -1085,7 +1078,7 @@ Unprotected CoAP response (61 bytes):
   2e2049443a203432 (Payload - 8 bytes)
 ~~~~~~~~~~~
 
-The server protects the CoAP response above as follows. When doing so, the server: does not include an Inner Observe option; includes its own Sender ID in the 'kid' of the OSCORE option; elides the Request-Hash Option from the response.
+The server protects the CoAP response above as follows. When doing so, the server: does not include an Inner Observe Option; includes its own Sender ID in the 'kid' of the OSCORE Option; elides the Request-Hash Option from the response.
 
 &nbsp;
 
@@ -1260,6 +1253,14 @@ From there, the protected CoAP response (106 bytes):
 
 # Document Updates # {#sec-document-updates}
 {:removeinrfc}
+
+## Version -02 to -03 ## {#sec-02-03}
+
+* Clarifications about message processing and security properties.
+
+* Updated references.
+
+* Editorial fixes and improvements.
 
 ## Version -01 to -02 ## {#sec-01-02}
 
