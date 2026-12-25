@@ -934,11 +934,11 @@ Table of Contents
    These are registered in Section 7.2 of this document and are defined
    as follows:
 
-   *  The 'det_senderId' parameter has as its value the OSCORE Sender ID
-      assigned to the Deterministic Client by the Group Manager.  This
-      parameter MUST be present if the OSCORE group uses Deterministic
-      Requests as defined in this document.  Otherwise, this parameter
-      MUST NOT be present.
+   *  The 'det_senderId' parameter, which has as its value the OSCORE
+      Sender ID assigned to the Deterministic Client by the Group
+      Manager.  This parameter MUST be present if the OSCORE group uses
+      Deterministic Requests as defined in this document.  Otherwise,
+      this parameter MUST NOT be present.
 
    *  The 'det_hash_alg' parameter, specifying the hash algorithm to use
       for computing the hash of a plain CoAP request, when producing the
